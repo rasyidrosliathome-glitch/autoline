@@ -1,0 +1,6 @@
+<?php
+require_once __DIR__.'/phase5.php';
+function i6text(string $key,int $max,bool $optional=false): string { $v=trim(is_string($_POST[$key]??null)?$_POST[$key]:'');p5need(($optional||$v!=='')&&strlen($v)<=$max,'Invalid '.$key);return $v; }
+function i6int(string $key,int $min=1): int {$v=filter_var($_POST[$key]??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>$min,'max_range'=>1000000]]);p5need($v!==false,'Invalid '.$key);return $v;}
+function i6money(string $key): string {$v=i6text($key,12);p5need((bool)preg_match('/^\d{1,8}(\.\d{1,2})?$/D',$v),'Invalid cost');return $v;}
+function i6move(int $part,int $delta,int $actor,string $reason,?int $order=null,?int $usage=null): void {p5need(db()->inTransaction(),'Transaction required');$r=p5rows('SELECT stock FROM parts WHERE part_id=? FOR UPDATE',[$part])[0]??null;p5need($r!==null,'Part not found');$balance=(int)$r['stock']+$delta;p5need($balance>=0&&$balance<=1000000000,'Insufficient stock or stock limit exceeded');p5run('UPDATE parts SET stock=? WHERE part_id=?',[$balance,$part]);p5run('INSERT INTO stock_transactions(part_id,quantity_change,balance_after,reason,actor_id,order_id,part_usage_id) VALUES(?,?,?,?,?,?,?)',[$part,$delta,$balance,$reason,$actor,$order,$usage]);}
