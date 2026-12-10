@@ -14,6 +14,7 @@ $activePage = $activePage ?? '';
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/autoline/assets/css/style.css">
 <link rel="stylesheet" href="/autoline/assets/css/premium.css?v=2refined2">
+<?php if (in_array($activePage, ["services","team","contact","careers"], true)): ?><link rel="stylesheet" href="/autoline/assets/css/public-polish.css?v=1"><?php endif; ?>
 </head>
 <body class="public-v2 <?= $activePage === 'home' ? 'home-v2' : 'inner-v2' ?>">
 <header class="site-header">

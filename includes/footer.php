@@ -25,7 +25,7 @@
     </div>
     <div class="footer-bottom">
         <span>© <?= date('Y') ?> Autoline. Capstone project.</span>
-        <span>Workshop operations, connected.</span>
+        <span>Demo business · Kajang, Shah Alam &amp; Bangi · hello@autoline.example</span>
     </div>
 </footer>
 <script src="/autoline/assets/js/main.js"></script>

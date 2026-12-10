@@ -2,24 +2,6 @@
 $pageTitle = 'Our Services | Autoline';
 $activePage = 'services';
 require_once __DIR__ . '/includes/header.php';
-$services = [
- ['01','Routine maintenance','Oil and filter changes, fluid checks and scheduled maintenance.','◉'],
- ['02','Tyre services','Tyre inspection, replacement and related tyre care.','◎'],
- ['03','Brake services','Brake inspection and replacement recommendations.','⊙'],
- ['04','Battery services','Battery health checks, testing and replacement.','ϟ'],
- ['05','Air conditioning','Air-conditioning inspection and servicing.','❄'],
- ['06','General inspection','General vehicle checks to help identify maintenance needs.','⌘'],
-];
 ?>
-<section class="signature-inner services-intro page-hero page-hero-light"><div class="eyebrow">OUR SERVICES</div><h1>Good care starts<br>with the <span>right service.</span></h1><p>Explore common vehicle maintenance and repair services. You can select the service you need when booking an appointment.</p></section>
-<section class="section service-list-section">
-    <div class="section-heading compact"><div><div class="eyebrow">HOW WE CAN HELP</div><h2>Services for your<br>everyday drive.</h2></div><p>Service availability, pricing and appointment slots can be confirmed with your selected workshop.</p></div>
-    <div class="service-list">
-    <?php foreach ($services as $service): ?>
-        <article class="service-row"><div class="service-row-icon"><?= htmlspecialchars($service[3]) ?></div><div class="service-row-number"><?= htmlspecialchars($service[0]) ?></div><div class="service-row-copy"><h3><?= htmlspecialchars($service[1]) ?></h3><p><?= htmlspecialchars($service[2]) ?></p></div><span class="service-row-arrow">↗</span></article>
-    <?php endforeach; ?>
-    </div>
-    <div class="service-note"><strong>Not sure what your vehicle needs?</strong><span>Book an inspection and let the workshop team help identify the next steps.</span><a href="/autoline/contact.php">Talk to our team ↗</a></div>
-</section>
-<section class="bottom-cta"><div><div class="eyebrow">BOOK WITH AUTOLINE</div><h2>Make your next service<br>a little simpler.</h2></div><a class="button button-primary button-large" href="/autoline/auth/register.php">Book a service <span>↗</span></a></section>
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<section class="signature-inner services-intro page-hero page-hero-light"><div class="eyebrow">OUR SERVICES</div><h1>Care for every<br><span>journey.</span></h1><p>Expert attention for your everyday drive.</p></section>
+<section class="section ap-section"><div class="eyebrow">OUR EXPERTISE</div><h2>Three ways we keep you moving.</h2><div class="ap-grid three"><article class="ap-card"><img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Routine servicing" loading="lazy"><div class="ap-copy"><div class="eyebrow">01 / EXPERT CARE</div><h3>Routine servicing</h3><p>Oil, filters and scheduled maintenance.</p><a href="/autoline/auth/login.php">Book a service ↗</a></div></article><article class="ap-card"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Mechanical repairs" loading="lazy"><div class="ap-copy"><div class="eyebrow">02 / EXPERT CARE</div><h3>Mechanical repairs</h3><p>Brakes, tyres and essential vehicle components.</p><a href="/autoline/auth/login.php">Book a service ↗</a></div></article><article class="ap-card"><img src="/autoline/assets/images/workshop/diagnostics.webp" alt="Vehicle diagnostics" loading="lazy"><div class="ap-copy"><div class="eyebrow">03 / EXPERT CARE</div><h3>Vehicle diagnostics</h3><p>Identify issues before they become bigger problems.</p><a href="/autoline/auth/login.php">Book a service ↗</a></div></article></div></section><?php require_once __DIR__ . '/includes/footer.php'; ?>

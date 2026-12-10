@@ -1,0 +1,5 @@
+# Autoline demo data
+Local demonstration only. Back up files and export autoline_db before installing.
+Copy the autoline folder contents into C:\laragon\www\autoline. Run `php scripts/seed_demo.php` from the project root and type SEED. No SQL import required. The script uses the existing Phase 7 database schema and a transaction. Existing data is retained, so totals may exceed demo counts. Repeat execution is blocked if demo accounts exist. Restore backup to undo. Existing administrator required.
+Accounts: customer01 through customer08, mechanic01 through mechanic05, inventory01 through inventory02, all @demo.autoline.test. Shared password AutolineDemo!2026. Never deploy these accounts publicly. Existing admin password unchanged.
+Public pages retain layout and use fictional business information. Contact and careers forms remain demonstration-only. No actual phone, street address, photos, or map pins are provided. No invoices or payment records are fabricated because these features do not exist yet.
