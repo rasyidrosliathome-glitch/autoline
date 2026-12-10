@@ -13,8 +13,9 @@ $activePage = $activePage ?? '';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/autoline/assets/css/style.css">
+<link rel="stylesheet" href="/autoline/assets/css/premium.css?v=2refined2">
 </head>
-<body>
+<body class="public-v2 <?= $activePage === 'home' ? 'home-v2' : 'inner-v2' ?>">
 <header class="site-header">
     <div class="nav-wrap">
         <a class="brand" href="/autoline/index.php" aria-label="Autoline home">
@@ -29,6 +30,7 @@ $activePage = $activePage ?? '';
             <a class="<?= $activePage === 'about' ? 'active' : '' ?>" href="/autoline/about.php">About</a>
             <a class="<?= $activePage === 'team' ? 'active' : '' ?>" href="/autoline/team.php">Our Team</a>
             <a class="<?= $activePage === 'contact' ? 'active' : '' ?>" href="/autoline/contact.php">Contact</a>
+            <a href="/autoline/careers.php">Careers</a>
             <a class="nav-login" href="/autoline/auth/login.php">Sign in</a>
             <a class="button button-primary nav-cta" href="/autoline/auth/register.php">Get started <span aria-hidden="true">↗</span></a>
         </nav>

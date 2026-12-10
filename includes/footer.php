@@ -19,8 +19,8 @@
         </div>
         <div class="footer-callout">
             <span class="eyebrow">READY WHEN YOU ARE</span>
-            <h3>Let's keep you moving.</h3>
-            <a class="button button-primary" href="/autoline/auth/register.php">Create an account <span aria-hidden="true">→</span></a>
+            <h3>Your next journey.<br><em>Starts here.</em></h3>
+            <a class="button button-primary" href="/autoline/auth/register.php">Create an account <span aria-hidden="true">↗</span></a>
         </div>
     </div>
     <div class="footer-bottom">
@@ -29,5 +29,6 @@
     </div>
 </footer>
 <script src="/autoline/assets/js/main.js"></script>
+<script src="/autoline/assets/js/premium.js?v=2refined" defer></script>
 </body>
 </html>

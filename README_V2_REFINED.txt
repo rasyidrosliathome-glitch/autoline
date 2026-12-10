@@ -1,0 +1,1 @@
+V2 Refined: V2 homepage and theme with V5 page templates and authentication/customer logic. Copy autoline contents into existing project after backup. No SQL changes. External workshop image and fonts require internet. Test all pages locally.

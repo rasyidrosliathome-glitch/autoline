@@ -1,9 +1,9 @@
 <?php
 $pageTitle = 'Join Our Team | Autoline';
-$activePage = '';
+$activePage = 'careers';
 require_once __DIR__ . '/includes/header.php';
 ?>
-<section class="page-hero page-hero-dark"><div class="eyebrow">CAREERS AT AUTOLINE</div><h1>Build your next<br>chapter <span>with us.</span></h1><p>Interested in working with a workshop team that values good service, teamwork and continuous improvement? Send us your details.</p></section>
+<section class="signature-inner careers-intro page-hero page-hero-dark"><div class="eyebrow">CAREERS AT AUTOLINE</div><h1>Build your next<br>chapter <span>with us.</span></h1><p>Interested in working with a workshop team that values good service, teamwork and continuous improvement? Send us your details.</p></section>
 <section class="section careers-layout">
     <div class="careers-copy"><div class="eyebrow">JOIN OUR TEAM</div><h2>Good people make<br>great service happen.</h2><p>Submit your details and resume. Our team can review your application and contact you when a suitable opportunity is available.</p><div class="career-highlight"><span>✳</span><div><strong>One application, a new opportunity.</strong><small>Share your experience and the role you're interested in.</small></div></div></div>
     <form class="application-form" action="#" method="post" enctype="multipart/form-data" data-demo-form>

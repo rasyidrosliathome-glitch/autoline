@@ -22,5 +22,5 @@ $pageTitle='Create Account | Autoline'; require __DIR__.'/../includes/header.php
 <label for="phone">Phone</label><input id="phone" name="phone" type="tel" required maxlength="30" autocomplete="tel">
 <label for="password">Password</label><input id="password" name="password" type="password" minlength="8" required autocomplete="new-password">
 <label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" required autocomplete="new-password">
-<button class="button button-primary button-full">Create account</button></form><p class="auth-switch">Already registered? <a href="login.php">Sign in</a></p></div><div class="auth-side"><div class="auth-side-content"><h2>Better care for every journey.</h2></div></div></section>
+<button class="button button-primary button-full">Create account</button></form><p class="auth-switch">Already registered? <a href="login.php">Sign in</a></p></div><div class="auth-side"><div class="auth-side-content"><div class="eyebrow">THE CONNECTED WORKSHOP</div><h2>A better way to care for your car.</h2><p>Bookings, repair updates and vehicle records in one place.</p></div></div></section>
 <?php require __DIR__.'/../includes/footer.php'; ?>

@@ -3,7 +3,7 @@ $pageTitle = 'Contact Us | Autoline';
 $activePage = 'contact';
 require_once __DIR__ . '/includes/header.php';
 ?>
-<section class="page-hero page-hero-light"><div class="eyebrow">CONTACT US</div><h1>We're here to<br><span>help you move.</span></h1><p>Have a question about a service or need help with your workshop booking? Get in touch with the Autoline team.</p></section>
+<section class="signature-inner contact-intro page-hero page-hero-light"><div class="eyebrow">CONTACT US</div><h1>We're here to<br><span>help you move.</span></h1><p>Have a question about a service or need help with your workshop booking? Get in touch with the Autoline team.</p></section>
 <section class="section contact-layout">
     <div class="contact-details"><div class="eyebrow">GET IN TOUCH</div><h2>Let's start<br>a conversation.</h2><p>Our workshop contact information can be updated here once your proposed workshop location and business details are confirmed.</p>
         <div class="contact-detail"><span>PHONE</span><strong>To be updated</strong></div>

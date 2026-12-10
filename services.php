@@ -11,7 +11,7 @@ $services = [
  ['06','General inspection','General vehicle checks to help identify maintenance needs.','⌘'],
 ];
 ?>
-<section class="page-hero page-hero-light"><div class="eyebrow">OUR SERVICES</div><h1>Good care starts<br>with the <span>right service.</span></h1><p>Explore common vehicle maintenance and repair services. You can select the service you need when booking an appointment.</p></section>
+<section class="signature-inner services-intro page-hero page-hero-light"><div class="eyebrow">OUR SERVICES</div><h1>Good care starts<br>with the <span>right service.</span></h1><p>Explore common vehicle maintenance and repair services. You can select the service you need when booking an appointment.</p></section>
 <section class="section service-list-section">
     <div class="section-heading compact"><div><div class="eyebrow">HOW WE CAN HELP</div><h2>Services for your<br>everyday drive.</h2></div><p>Service availability, pricing and appointment slots can be confirmed with your selected workshop.</p></div>
     <div class="service-list">

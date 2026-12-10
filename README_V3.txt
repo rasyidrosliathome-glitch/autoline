@@ -1,0 +1,1 @@
+Autoline V3 workshop-first design. Install over V2 after backing up. Copy autoline contents to C:\laragon\www\autoline. No SQL changes. External workshop photo requires internet. Existing business logic retained from V2. Refresh with Ctrl+F5.

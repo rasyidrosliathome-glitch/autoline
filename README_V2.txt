@@ -1,0 +1,1 @@
+Autoline V2 visual update. Back up project, merge autoline folder into C:\laragon\www\autoline, refresh Ctrl+F5. No SQL changes. Existing public pages and auth forms use shared header/CSS; customer and staff templates included. Remote Unsplash images require internet. Contact/careers and staff modules remain as before. PHP lint only; test locally.

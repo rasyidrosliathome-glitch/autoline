@@ -1,0 +1,2 @@
+Autoline V5 Signature UI update
+Back up your project and database first. Copy the contents of autoline/ into C:\laragon\www\autoline and replace matching files. No SQL import. Press Ctrl+F5. Based on supplied Phase 2–4 and V4 files; merge manually if you changed these files locally. External workshop photos and fonts need internet. Contact/careers remain demo forms and staff dashboards remain placeholders. Test all customer actions and role access before committing. Motion respects reduced-motion settings.
