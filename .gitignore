@@ -1,0 +1,16 @@
+# Local environment and secrets
+.env
+
+# User-uploaded files (keep folders, not private uploads)
+uploads/*
+!uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+tmp/
