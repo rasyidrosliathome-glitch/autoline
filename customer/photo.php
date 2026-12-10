@@ -1,0 +1,3 @@
+<?php
+require_once __DIR__.'/../includes/auth.php';
+$u=require_role('customer');$q=db()->prepare('SELECT v.vehicle_photo FROM vehicles v JOIN customers c ON c.customer_id=v.customer_id WHERE v.vehicle_id=? AND c.user_id=?');$q->execute([(int)($_GET['id']??0),$u['user_id']]);$name=$q->fetchColumn();if(!$name||!preg_match('/^[a-f0-9]{48}\.(jpg|png|webp)$/D',$name)){http_response_code(404);exit;}$path=__DIR__.'/../uploads/vehicles/'.$name;if(!is_file($path)){http_response_code(404);exit;}header('Content-Type: '.(new finfo(FILEINFO_MIME_TYPE))->file($path));header('X-Content-Type-Options: nosniff');header('Cache-Control: private, no-store');readfile($path);
