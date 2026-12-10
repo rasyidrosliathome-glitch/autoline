@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../includes/phase5.php';
-$u=require_role('admin');$error='';
+$u=require_role('admin');$error=''; require_once __DIR__.'/management.php'; $page=$_GET['page']??'overview'; if($page!=='appointments'){admin_management($u,$page);exit;}
 if($_SERVER['REQUEST_METHOD']==='POST'){
  verify_csrf();$p=db();
  try{
@@ -18,11 +18,11 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    p5need(count($m)===1,'Select an active, available mechanic.');
    p5run('INSERT INTO job_assignments(appointment_id,mechanic_id,assigned_by) VALUES(?,?,?) ON DUPLICATE KEY UPDATE mechanic_id=VALUES(mechanic_id),assigned_by=VALUES(assigned_by),assigned_at=CURRENT_TIMESTAMP',[$id,$mid,$u['user_id']]);
   }else{throw new InvalidArgumentException('Unknown action.');}
-  $p->commit();$_SESSION['p5flash']='Appointment updated successfully.';go('admin/index.php');
+  audit7($u,$action,'appointment '.$id);$p->commit();$_SESSION['p5flash']='Appointment updated successfully.';go('admin/index.php?page=appointments');
  }catch(Throwable $ex){if($p->inTransaction())$p->rollBack();$error=$ex instanceof InvalidArgumentException?$ex->getMessage():'Unable to save. Check the Phase 5 migration and server log.';if(!($ex instanceof InvalidArgumentException))error_log($ex->getMessage());}
 }
 $jobs=p5rows(P5_JOBS.' ORDER BY a.appointment_date DESC,a.appointment_id DESC');$mechanics=p5rows(P5_MECHANICS.' ORDER BY u.full_name');
-p5layout($u,'admin','Workshop appointments.');p5message($error);
+layout7($u,'appointments','Workshop appointments.');p5message($error);
 ?>
 <div class="stats"><?php foreach(['pending'=>'Pending requests','confirmed'=>'Confirmed bookings','in_progress'=>'In progress'] as $s=>$label):?><article><small><?=h5($label)?></small><strong><?=count(array_filter($jobs,fn($j)=>$j['status']===$s))?></strong></article><?php endforeach;?></div>
 <section><h2>Mechanic roster</h2><?php if(!$mechanics):?><p class="muted">No active mechanics. Run scripts/create_mechanic.php in your terminal.</p><?php endif;?><div class="roster"><?php foreach($mechanics as $m):?><div><b><?=h5($m['full_name'])?></b><p><?=h5($m['employee_code'])?> · <?=h5($m['availability'])?></p></div><?php endforeach;?></div></section>
