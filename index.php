@@ -1,87 +1,57 @@
 <?php
-declare(strict_types=1);
-
-require_once __DIR__ . '/config/database.php';
-
-$dbStatus = 'Database connection not checked.';
-$dbError = null;
-
-try {
-    $pdo = Database::connect();
-    $dbStatus = 'Connected to the Autoline database successfully.';
-} catch (PDOException $exception) {
-    $dbStatus = 'Could not connect to the database.';
-    $dbError = $exception->getMessage();
-}
+$pageTitle = 'Autoline | Better Care for Every Journey';
+$activePage = 'home';
+require_once __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Autoline | Workshop Management</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-    <header class="site-header">
-        <a class="brand" href="index.php"><span class="brand-mark">A</span> AUTOLINE</a>
-        <nav class="main-nav" aria-label="Main navigation">
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-            <a class="button button-outline" href="auth/login.php">Sign in</a>
-            <a class="button button-primary" href="auth/register.php">Create account</a>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero">
-            <div class="hero-copy">
-                <p class="eyebrow">SMARTER WORKSHOP MANAGEMENT</p>
-                <h1>Your car deserves<br><span>better care.</span></h1>
-                <p class="hero-description">
-                    Book vehicle services, follow repair progress and stay informed.
-                    Autoline brings your workshop experience together in one place.
-                </p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="auth/register.php">Book a service <span aria-hidden="true">→</span></a>
-                    <a class="text-link" href="#services">Explore our services</a>
-                </div>
-                <div class="hero-note"><span class="status-dot"></span> One platform. A smoother workshop experience.</div>
-            </div>
-            <div class="hero-art" role="img" aria-label="Abstract automotive workshop illustration">
-                <div class="art-glow"></div>
-                <div class="art-ring ring-one"></div>
-                <div class="art-ring ring-two"></div>
-                <div class="tool-symbol">⚙</div>
-                <div class="art-label"><span>01</span> SERVICE WITH CONFIDENCE</div>
-            </div>
-        </section>
-
-        <section class="feature-strip" id="services">
-            <article><span class="feature-icon">01</span><h2>Easy booking</h2><p>Choose a service, date and workshop location.</p></article>
-            <article><span class="feature-icon">02</span><h2>Repair updates</h2><p>Follow your vehicle's service progress.</p></article>
-            <article><span class="feature-icon">03</span><h2>Clear records</h2><p>Keep service details and payment records together.</p></article>
-        </section>
-
-        <section class="about-section" id="about">
-            <p class="eyebrow">ABOUT AUTOLINE</p>
-            <h2>A connected experience for<br>customers and workshop teams.</h2>
-            <p>Autoline is designed to connect customers, mechanics, inventory staff and administrators through one centralized workshop management system.</p>
-        </section>
-    </main>
-
-    <footer id="contact">
-        <div><a class="brand footer-brand" href="index.php"><span class="brand-mark">A</span> AUTOLINE</a><p>Workshop operations, connected.</p></div>
-        <p>Contact details and workshop locations will be added in the next development phase.</p>
-        <small>© <?= date('Y') ?> Autoline. Capstone project.</small>
-    </footer>
-
-    <div class="dev-status <?= $dbError ? 'is-error' : 'is-ok' ?>">
-        <strong>Development check:</strong> <?= htmlspecialchars($dbStatus, ENT_QUOTES, 'UTF-8') ?>
-        <?php if ($dbError && (($_ENV['APP_DEBUG'] ?? 'true') === 'true')): ?>
-            <small><?= htmlspecialchars($dbError, ENT_QUOTES, 'UTF-8') ?></small>
-        <?php endif; ?>
+<section class="home-hero">
+    <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR WORKSHOP, CONNECTED</div>
+        <h1>Better care for<br><span>every journey.</span></h1>
+        <p class="hero-lead">From booking a service to tracking every repair update, Autoline makes taking care of your vehicle simple, clear and convenient.</p>
+        <div class="hero-actions">
+            <a class="button button-primary button-large" href="/autoline/auth/register.php">Book a service <span>↗</span></a>
+            <a class="button button-glass button-large" href="/autoline/services.php">Explore services</a>
+        </div>
+        <div class="hero-proof"><span class="proof-check">✓</span> A simpler way to manage your vehicle care</div>
     </div>
-</body>
-</html>
+    <div class="hero-visual">
+        <div class="hero-image"></div>
+        <div class="image-shade"></div>
+        <div class="visual-tag tag-top"><span class="tag-dot"></span> WORKSHOP CARE, REIMAGINED</div>
+        <div class="visual-card">
+            <div class="visual-card-icon">⌁</div>
+            <div><strong>Stay in the know</strong><small>Follow your service progress in one place.</small></div>
+            <span class="card-arrow">↗</span>
+        </div>
+        <div class="visual-number">01 <span> / 04</span></div>
+    </div>
+</section>
+
+<section class="trust-row">
+    <p>ONE CONNECTED EXPERIENCE</p>
+    <div><span>01</span> Easy booking</div>
+    <div><span>02</span> Clear updates</div>
+    <div><span>03</span> Service history</div>
+    <div><span>04</span> Convenient payments</div>
+</section>
+
+<section class="section section-services" id="services">
+    <div class="section-heading">
+        <div><div class="eyebrow">WHAT WE DO</div><h2>Care that keeps<br>you moving.</h2></div>
+        <p>From routine maintenance to essential repairs, find the service your vehicle needs with a smoother booking experience.</p>
+    </div>
+    <div class="service-grid">
+        <article class="service-card"><div class="service-icon">◉</div><span class="service-index">01 / MAINTENANCE</span><h3>Oil & filter change</h3><p>Keep your engine running smoothly with routine oil and filter maintenance.</p><a href="/autoline/services.php">Discover service <span>↗</span></a></article>
+        <article class="service-card"><div class="service-icon">◎</div><span class="service-index">02 / TYRES</span><h3>Tyre services</h3><p>Get support with tyre inspection, replacement and essential tyre care.</p><a href="/autoline/services.php">Discover service <span>↗</span></a></article>
+        <article class="service-card"><div class="service-icon">⌘</div><span class="service-index">03 / INSPECTION</span><h3>Vehicle inspection</h3><p>Identify potential issues and understand what your vehicle needs next.</p><a href="/autoline/services.php">Discover service <span>↗</span></a></article>
+    </div>
+    <div class="center-action"><a class="button button-dark" href="/autoline/services.php">View all services <span>→</span></a></div>
+</section>
+
+<section class="journey-section">
+    <div class="journey-photo"></div>
+    <div class="journey-copy"><div class="eyebrow">A BETTER WORKSHOP JOURNEY</div><h2>Know what's happening<br>with your vehicle.</h2><p>Autoline brings your service details, repair updates and payment records together. No more guessing about what's next.</p><ul class="tick-list"><li>Book a service at your convenience</li><li>Receive updates as work progresses</li><li>Review additional repair quotations</li><li>Keep your service history accessible</li></ul><a class="button button-primary" href="/autoline/auth/register.php">Get started <span>↗</span></a></div>
+</section>
+
+<section class="bottom-cta"><div><div class="eyebrow">YOUR NEXT SERVICE STARTS HERE</div><h2>Ready for a smoother<br>workshop experience?</h2></div><a class="button button-primary button-large" href="/autoline/auth/register.php">Create your account <span>↗</span></a></section>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

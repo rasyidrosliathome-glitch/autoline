@@ -1,0 +1,7 @@
+<?php
+$pageTitle = 'Create Account | Autoline';
+$activePage = '';
+require_once __DIR__ . '/../includes/header.php';
+?>
+<section class="auth-page"><div class="auth-panel"><a class="back-link" href="/autoline/index.php">← Back to home</a><div class="eyebrow">GET STARTED</div><h1>Create your<br><span>account.</span></h1><p>Join Autoline to manage your vehicle services.</p><form action="#" method="post" data-demo-form><label for="register-name">Full name</label><input id="register-name" type="text" name="full_name" placeholder="Your full name" required><label for="register-email">Email address</label><input id="register-email" type="email" name="email" placeholder="you@example.com" required><label for="register-phone">Phone number</label><input id="register-phone" type="tel" name="phone" placeholder="e.g. 0123456789" required><label for="register-password">Password</label><input id="register-password" type="password" name="password" minlength="8" placeholder="At least 8 characters" required><button class="button button-primary button-full" type="submit">Create account <span>→</span></button></form><p class="auth-switch">Already registered? <a href="/autoline/auth/login.php">Sign in</a></p><p class="form-note">Account registration will be connected to MySQL in Phase 3.</p></div><div class="auth-side"><div class="auth-side-content"><span class="brand-mark">A</span><h2>Take better care<br>of every journey.</h2><p>Start your vehicle care journey with Autoline.</p></div></div></section>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

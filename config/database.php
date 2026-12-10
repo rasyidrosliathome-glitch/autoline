@@ -1,12 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/*
- * Loads local settings from the project-root .env file.
- * Never commit .env to GitHub. Commit .env.example instead.
- */
 $envFile = dirname(__DIR__) . '/.env';
-
 if (is_file($envFile)) {
     $envValues = parse_ini_file($envFile, false, INI_SCANNER_RAW);
     if (is_array($envValues)) {
