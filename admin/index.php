@@ -1,4 +1,29 @@
 <?php
-$role='admin';
-$modules=['Customers', 'Employee management', 'Workshop overview'];
-require __DIR__.'/../includes/dashboard.php';
+declare(strict_types=1);
+require_once __DIR__.'/../includes/phase5.php';
+$u=require_role('admin');$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+ verify_csrf();$p=db();
+ try{
+  $p->beginTransaction();$id=p5id('appointment_id');$action=$_POST['action']??'';
+  $a=p5rows('SELECT status FROM appointments WHERE appointment_id=? FOR UPDATE',[$id])[0]??null;
+  p5need($a!==null,'Appointment not found.');
+  if($action==='confirm'){
+   p5need($a['status']==='pending','Only pending bookings can be confirmed.');
+   p5run("UPDATE appointments SET status='confirmed' WHERE appointment_id=?",[$id]);
+  }elseif($action==='assign'){
+   p5need($a['status']==='confirmed','Confirm the appointment before assigning a mechanic.');
+   $mid=p5id('mechanic_id');
+   $m=p5rows(P5_MECHANICS." AND em.employee_id=? AND em.availability='available' FOR UPDATE",[$mid]);
+   p5need(count($m)===1,'Select an active, available mechanic.');
+   p5run('INSERT INTO job_assignments(appointment_id,mechanic_id,assigned_by) VALUES(?,?,?) ON DUPLICATE KEY UPDATE mechanic_id=VALUES(mechanic_id),assigned_by=VALUES(assigned_by),assigned_at=CURRENT_TIMESTAMP',[$id,$mid,$u['user_id']]);
+  }else{throw new InvalidArgumentException('Unknown action.');}
+  $p->commit();$_SESSION['p5flash']='Appointment updated successfully.';go('admin/index.php');
+ }catch(Throwable $ex){if($p->inTransaction())$p->rollBack();$error=$ex instanceof InvalidArgumentException?$ex->getMessage():'Unable to save. Check the Phase 5 migration and server log.';if(!($ex instanceof InvalidArgumentException))error_log($ex->getMessage());}
+}
+$jobs=p5rows(P5_JOBS.' ORDER BY a.appointment_date DESC,a.appointment_id DESC');$mechanics=p5rows(P5_MECHANICS.' ORDER BY u.full_name');
+p5layout($u,'admin','Workshop appointments.');p5message($error);
+?>
+<div class="stats"><?php foreach(['pending'=>'Pending requests','confirmed'=>'Confirmed bookings','in_progress'=>'In progress'] as $s=>$label):?><article><small><?=h5($label)?></small><strong><?=count(array_filter($jobs,fn($j)=>$j['status']===$s))?></strong></article><?php endforeach;?></div>
+<section><h2>Mechanic roster</h2><?php if(!$mechanics):?><p class="muted">No active mechanics. Run scripts/create_mechanic.php in your terminal.</p><?php endif;?><div class="roster"><?php foreach($mechanics as $m):?><div><b><?=h5($m['full_name'])?></b><p><?=h5($m['employee_code'])?> · <?=h5($m['availability'])?></p></div><?php endforeach;?></div></section>
+<section><h2>Appointment management</h2><?php if(!$jobs):?><p>No appointments yet.</p><?php endif;?><?php foreach($jobs as $j):?><article class="job"><div class="jobhead"><div><small>BOOKING #<?=h5($j['appointment_id'])?></small><h3><?=h5($j['service_name'])?></h3></div><?php p5status($j['status']);?></div><p><?=h5($j['brand'].' '.$j['model'].' · '.$j['plate_number'])?></p><p class="muted"><?=h5($j['customer_name'].' · '.$j['branch_name'].' · '.$j['appointment_date'])?></p><p><?=h5($j['notes'])?></p><p>Mechanic: <?=h5($j['mechanic_name']??'Not assigned')?></p><?php if($j['status']==='pending'):?><form method="post"><?php p5token();?><input type="hidden" name="appointment_id" value="<?=h5($j['appointment_id'])?>"><button name="action" value="confirm">Confirm appointment</button></form><?php elseif($j['status']==='confirmed'):?><form method="post" class="assign"><?php p5token();?><input type="hidden" name="appointment_id" value="<?=h5($j['appointment_id'])?>"><label>Available mechanic<select name="mechanic_id" required><option value="">Select mechanic</option><?php foreach($mechanics as $m):if($m['availability']!=='available')continue;?><option value="<?=h5($m['employee_id'])?>" <?= (int)$m['employee_id']===(int)$j['mechanic_id']?'selected':'' ?>><?=h5($m['full_name'])?></option><?php endforeach;?></select></label><button name="action" value="assign"><?= $j['mechanic_id']?'Reassign mechanic':'Assign mechanic' ?></button></form><?php endif;?></article><?php endforeach;?></section><?php p5end();
