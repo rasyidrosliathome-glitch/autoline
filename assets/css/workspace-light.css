@@ -55,3 +55,18 @@ body.workspace-light{color-scheme:light;--bg:#f5f7fa;--panel:#fff;--gold:#80591d
 .workspace-light .account-form7 input[readonly]{background:#f8fafc!important;border:1px solid #b8c4d2!important}
 .workspace-light .account-form7 button{grid-column:1/-1;justify-self:end}
 @media(max-width:650px){.workspace-light .account-form7{grid-template-columns:minmax(0,1fr)}.workspace-light .workspace-topbar-actions{margin-left:0;justify-content:flex-start}.workspace-light .workspace-topbar-user{padding-left:10px}}
+
+/* Refinement: shared navigation and focused operational forms. */
+.workspace-light .audit-nav-icon{width:17px;height:17px;flex:none;stroke-linecap:round;stroke-linejoin:round}
+.admin-v2 aside nav a{display:flex;align-items:center;gap:10px}
+.workspace-light .audit-charge-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+.workspace-light .audit-charge-form label{display:grid;gap:6px;font-weight:600;min-width:0}
+.workspace-light .audit-charge-form input,.workspace-light .audit-charge-form select{width:100%;padding:10px 12px;border-radius:8px;font:inherit}
+.workspace-light .audit-charge-form button{justify-self:start;border-radius:8px}
+.workspace-light .audit-charge{border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:14px 0;background:#fff}
+.workspace-light .audit-driver-job{border-left:4px solid #c69a52!important;overflow-wrap:anywhere}
+.workspace-light .audit-driver-job h2{font-size:21px;margin-bottom:12px}
+.workspace-light .audit-driver-job a{color:#80591d;text-decoration:underline;text-underline-offset:3px}
+.workspace-light .audit-pickup-address{background:#f5f7fa;padding:12px;border-radius:8px}
+.workspace-light .audit-driver-job button{border-radius:8px}
+@media(max-width:760px){.workspace-light .audit-charge-form{grid-template-columns:1fr}.workspace-light .audit-charge-form button{width:100%}.workspace-light .audit-driver-job h2{font-size:19px}}

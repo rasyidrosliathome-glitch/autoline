@@ -1,0 +1,2 @@
+USE autoline_db;
+CREATE TABLE IF NOT EXISTS employee_photos (user_id INT UNSIGNED PRIMARY KEY, mime VARCHAR(30) NOT NULL, photo MEDIUMBLOB NOT NULL, FOREIGN KEY(user_id) REFERENCES users(user_id)) ENGINE=InnoDB;
