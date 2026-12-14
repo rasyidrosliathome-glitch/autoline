@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__.'/auth.php';
+require_once __DIR__.'/tow_tracking.php';
 function xrows($sql,$args=[]){$q=db()->prepare($sql);$q->execute($args);return $q->fetchAll();}
 function xh($v){return e((string)$v);}
 function xevents($u,$role){$id=$u['user_id'];$events=[];$add=function($key,$title,$detail,$url)use(&$events){$events[$key]=[$title,$detail,$url];};
@@ -18,6 +19,13 @@ foreach(xrows("SELECT appointment_id FROM appointments WHERE status='pending' OR
 foreach(xrows("SELECT payment_id FROM billing_payments WHERE status='pending' ORDER BY payment_id DESC LIMIT 100") as $r)$add('verify:'.$r['payment_id'],'Payment awaiting verification','Payment #'.$r['payment_id'],'/autoline/admin/billing.php');
 foreach(['contact_enquiries'=>'Enquiry','job_applications'=>'Application'] as $table=>$label)foreach(xrows("SELECT id FROM $table WHERE status='new' ORDER BY id DESC LIMIT 100") as $r)$add($table.':'.$r['id'],'New '.$label,$label.' #'.$r['id'],'/autoline/admin/recruitment.php');
 foreach(xrows('SELECT appointment_id,rating FROM service_feedback ORDER BY created_at DESC LIMIT 100') as $r)$add('feedback:'.$r['appointment_id'],'Customer feedback',$r['rating'].' / 5','/autoline/experience.php?role=admin');
+}
+if($role==='customer'){
+ foreach(tow_tracking_rows((int)$id) as $r){$stage=tow_stage($r);$add('tow:'.$r['request_id'].':'.$stage,tow_label($stage),'TOW-'.$r['request_id'].' · '.$r['plate_number'],'/autoline/customer/towing.php#tow-'.(int)$r['request_id']);}
+}elseif($role==='admin'){
+ foreach(xrows("SELECT t.request_id,t.status,d.outcome,j.stage FROM towing_requests t LEFT JOIN tow_dispatches d ON d.request_id=t.request_id LEFT JOIN tow_driver_jobs j ON j.request_id=t.request_id ORDER BY t.request_id DESC LIMIT 100") as $r){$stage=tow_stage($r);$add('tow:'.$r['request_id'].':'.$stage,tow_label($stage),'TOW-'.$r['request_id'],'/autoline/admin/towing.php#tow-'.(int)$r['request_id']);}
+}elseif($role==='driver'){
+ foreach(xrows('SELECT j.request_id,j.stage,d.outcome FROM tow_driver_jobs j JOIN tow_dispatches d ON d.request_id=j.request_id WHERE j.driver_id=? ORDER BY j.request_id DESC LIMIT 100',[$id]) as $r){$stage=tow_stage($r);$add('tow:'.$r['request_id'].':'.$stage,tow_label($stage),'Pickup TOW-'.$r['request_id'],'/autoline/driver/index.php#tow-'.(int)$r['request_id']);}
 }return $events;}
 function xlink($u,$role){$events=xevents($u,$role);$read=array_column(xrows('SELECT event_key FROM notification_reads WHERE user_id=?',[$u['user_id']]),'event_key');$n=count(array_diff(array_keys($events),$read));return '<a href="/autoline/experience.php?role='.xh($role).'">&#128276; Notifications'.($n?' ('.$n.')':'').'</a>';}
 
