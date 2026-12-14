@@ -1,0 +1,3 @@
+USE autoline_db;
+CREATE TABLE IF NOT EXISTS notification_reads (user_id INT UNSIGNED NOT NULL,event_key VARCHAR(100) NOT NULL,read_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(user_id,event_key),FOREIGN KEY(user_id) REFERENCES users(user_id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS service_feedback (appointment_id INT UNSIGNED PRIMARY KEY,rating TINYINT UNSIGNED NOT NULL,comment VARCHAR(1000) NOT NULL DEFAULT '',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(appointment_id) REFERENCES appointments(appointment_id)) ENGINE=InnoDB;

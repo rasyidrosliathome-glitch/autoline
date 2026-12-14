@@ -1,0 +1,22 @@
+<?php
+require_once __DIR__.'/auth.php';
+function xrows($sql,$args=[]){$q=db()->prepare($sql);$q->execute($args);return $q->fetchAll();}
+function xh($v){return e((string)$v);}
+function xevents($u,$role){$id=$u['user_id'];$events=[];$add=function($key,$title,$detail,$url)use(&$events){$events[$key]=[$title,$detail,$url];};
+if($role==='customer'){
+foreach(xrows('SELECT a.appointment_id,a.status,v.plate_number FROM appointments a JOIN vehicles v USING(vehicle_id) JOIN customers c USING(customer_id) WHERE c.user_id=? ORDER BY a.appointment_id DESC LIMIT 100',[$id]) as $r)$add('appointment:'.$r['appointment_id'].':'.$r['status'],'Appointment '.$r['status'],$r['plate_number'].' · Booking #'.$r['appointment_id'],'/autoline/customer/index.php');
+foreach(xrows('SELECT r.request_id,r.description,r.status FROM repair_requests r JOIN appointments a USING(appointment_id) JOIN vehicles v USING(vehicle_id) JOIN customers c USING(customer_id) WHERE c.user_id=? ORDER BY r.request_id DESC LIMIT 100',[$id]) as $r)$add('quote:'.$r['request_id'].':'.$r['status'],'Repair quotation '.$r['status'],$r['description'],'/autoline/customer/index.php');
+foreach(xrows('SELECT i.invoice_id,i.total,p.payment_id,p.status FROM billing_invoices i JOIN appointments a USING(appointment_id) JOIN vehicles v USING(vehicle_id) JOIN customers c USING(customer_id) LEFT JOIN billing_payments p USING(invoice_id) WHERE c.user_id=? ORDER BY i.invoice_id DESC,p.payment_id DESC LIMIT 100',[$id]) as $r){$add('invoice:'.$r['invoice_id'],'Invoice issued','RM '.$r['total'],'/autoline/customer/billing.php');if($r['payment_id'])$add('payment:'.$r['payment_id'].':'.$r['status'],'Payment '.$r['status'],'Invoice #'.$r['invoice_id'],'/autoline/customer/billing.php');}
+}elseif($role==='mechanic'){
+foreach(xrows('SELECT a.appointment_id,a.status,v.plate_number FROM job_assignments j JOIN employees em ON em.employee_id=j.mechanic_id JOIN appointments a USING(appointment_id) JOIN vehicles v USING(vehicle_id) WHERE em.user_id=? ORDER BY a.appointment_id DESC LIMIT 100',[$id]) as $r)$add('job:'.$r['appointment_id'].':'.$r['status'],'Assigned job · '.$r['status'],$r['plate_number'],'/autoline/mechanic/index.php');
+foreach(xrows('SELECT r.request_id,r.description,r.status FROM repair_requests r JOIN job_assignments j USING(appointment_id) JOIN employees em ON em.employee_id=j.mechanic_id WHERE em.user_id=? AND r.status<>\'pending\' ORDER BY r.request_id DESC LIMIT 100',[$id]) as $r)$add('decision:'.$r['request_id'].':'.$r['status'],'Quotation '.$r['status'],$r['description'],'/autoline/mechanic/index.php');
+}elseif($role==='inventory'){
+foreach(xrows('SELECT part_id,name,stock FROM parts WHERE stock<reorder_level ORDER BY part_id LIMIT 100') as $r)$add('stock:'.$r['part_id'].':'.$r['stock'],'Low stock',$r['name'].' · '.$r['stock'].' remaining','/autoline/inventory/index.php');
+foreach(xrows('SELECT order_id,status FROM purchase_orders ORDER BY order_id DESC LIMIT 100') as $r)$add('order:'.$r['order_id'].':'.$r['status'],'Purchase order '.$r['status'],'Order #'.$r['order_id'],'/autoline/inventory/index.php');
+}elseif($role==='admin'){
+foreach(xrows("SELECT appointment_id FROM appointments WHERE status='pending' ORDER BY appointment_id DESC LIMIT 100") as $r)$add('booking:'.$r['appointment_id'],'New booking','Appointment #'.$r['appointment_id'],'/autoline/admin/index.php?page=appointments');
+foreach(xrows("SELECT payment_id FROM billing_payments WHERE status='pending' ORDER BY payment_id DESC LIMIT 100") as $r)$add('verify:'.$r['payment_id'],'Payment awaiting verification','Payment #'.$r['payment_id'],'/autoline/admin/billing.php');
+foreach(['contact_enquiries'=>'Enquiry','job_applications'=>'Application'] as $table=>$label)foreach(xrows("SELECT id FROM $table WHERE status='new' ORDER BY id DESC LIMIT 100") as $r)$add($table.':'.$r['id'],'New '.$label,$label.' #'.$r['id'],'/autoline/admin/recruitment.php');
+foreach(xrows('SELECT appointment_id,rating FROM service_feedback ORDER BY created_at DESC LIMIT 100') as $r)$add('feedback:'.$r['appointment_id'],'Customer feedback',$r['rating'].' / 5','/autoline/experience.php?role=admin');
+}return $events;}
+function xlink($u,$role){$events=xevents($u,$role);$read=array_column(xrows('SELECT event_key FROM notification_reads WHERE user_id=?',[$u['user_id']]),'event_key');$n=count(array_diff(array_keys($events),$read));return '<a href="/autoline/experience.php?role='.xh($role).'">&#128276; Notifications'.($n?' ('.$n.')':'').'</a>';}
