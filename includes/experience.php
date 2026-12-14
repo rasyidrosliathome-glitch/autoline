@@ -20,3 +20,7 @@ foreach(['contact_enquiries'=>'Enquiry','job_applications'=>'Application'] as $t
 foreach(xrows('SELECT appointment_id,rating FROM service_feedback ORDER BY created_at DESC LIMIT 100') as $r)$add('feedback:'.$r['appointment_id'],'Customer feedback',$r['rating'].' / 5','/autoline/experience.php?role=admin');
 }return $events;}
 function xlink($u,$role){$events=xevents($u,$role);$read=array_column(xrows('SELECT event_key FROM notification_reads WHERE user_id=?',[$u['user_id']]),'event_key');$n=count(array_diff(array_keys($events),$read));return '<a href="/autoline/experience.php?role='.xh($role).'">&#128276; Notifications'.($n?' ('.$n.')':'').'</a>';}
+
+function workspace_notification_header(array $u,string $role): void {
+ echo '<div class="workspace-topbar"><span>Autoline / '.xh(ucfirst($role)).'</span><div class="workspace-topbar-actions">'.xlink($u,$role).'<span class="workspace-topbar-user">'.xh($u['full_name']).'</span></div></div>';
+}

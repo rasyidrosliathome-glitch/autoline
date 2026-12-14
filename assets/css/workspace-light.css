@@ -42,3 +42,16 @@ body.workspace-light{color-scheme:light;--bg:#f5f7fa;--panel:#fff;--gold:#80591d
 .workspace-light .revenue-track{background:#eef2f6!important}
 .workspace-light :focus-visible{outline:2px solid #80591d;outline-offset:3px}
 @media print{body.workspace-light{background:#fff!important}.workspace-light section,.workspace-light article{box-shadow:none!important}}
+
+/* Consistent internal notification header and account field layout. */
+.workspace-light .workspace-topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:0 0 18px;margin:0 0 24px;border-bottom:1px solid #e2e8f0;color:#526176;font-size:14px}
+.workspace-light .workspace-topbar-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:16px;margin-left:auto}
+.workspace-light .workspace-topbar a{color:#80591d!important;text-decoration:none;font-weight:500}
+.workspace-light .workspace-topbar a:hover{text-decoration:underline}
+.workspace-light .workspace-topbar-user{border-left:1px solid #e2e8f0;padding-left:16px;overflow-wrap:anywhere;color:#142235}
+.workspace-light .account-form7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+.workspace-light .account-form7 label{min-width:0;display:block}
+.workspace-light .account-form7 input,.workspace-light .account-form7 select{box-sizing:border-box;width:100%;min-width:0}
+.workspace-light .account-form7 input[readonly]{background:#f8fafc!important;border:1px solid #b8c4d2!important}
+.workspace-light .account-form7 button{grid-column:1/-1;justify-self:end}
+@media(max-width:650px){.workspace-light .account-form7{grid-template-columns:minmax(0,1fr)}.workspace-light .workspace-topbar-actions{margin-left:0;justify-content:flex-start}.workspace-light .workspace-topbar-user{padding-left:10px}}
