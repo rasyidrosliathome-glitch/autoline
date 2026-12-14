@@ -1,0 +1,44 @@
+/* Internal workspace only. Public and authentication pages do not load this file. */
+body.workspace-light{color-scheme:light;--bg:#f5f7fa;--panel:#fff;--gold:#80591d;--muted:#526176;--premium-ink:#142235;--premium-line:#e2e8f0;--premium-shadow:0 3px 12px #14223508;background:#f5f7fa!important;color:#142235!important}
+.workspace-light aside{background:#fff!important;color:#142235!important;border-right:1px solid #e2e8f0!important;overflow:auto}
+.workspace-light aside .logo,.workspace-light aside .brand{color:#142235!important}
+.workspace-light aside .logo b,.workspace-light aside .brand b{background:#e9bb77!important;color:#142235!important}
+.workspace-light aside a:not(.logo):not(.brand),.workspace-light aside small,.workspace-light aside p,.workspace-light aside summary{color:#526176!important}
+.workspace-light aside a.active,.workspace-light aside a:hover{background:#f8efdf!important;color:#80591d!important;border-color:#e7d6b9!important}
+.workspace-light aside a.active .nav-icon{color:#80591d!important}
+.workspace-light aside details{border-color:#e2e8f0!important}
+.workspace-light main{color:#142235;min-width:0}
+.workspace-light h1,.workspace-light h2,.workspace-light h3,.workspace-light .stats strong{color:#142235!important}
+.workspace-light small,.workspace-light .eyebrow,.workspace-light .muted,.workspace-light .av-top,.workspace-light .av-month small,.workspace-light .xevent p{color:#526176!important}
+.workspace-light section,.workspace-light .stats article,.workspace-light.customer-premium article,.workspace-light .dash-grid article,.workspace-light .xpanel,.workspace-light .w84card{background:#fff!important;color:#142235!important;border-color:#e2e8f0!important;box-shadow:0 3px 12px #14223508}
+.workspace-light .roster div,.workspace-light .bnotice,.workspace-light .update,.workspace-light .w84placeholder,.workspace-light .w84card img,.workspace-light .av-column,.workspace-light .av-track{background:#eef2f6!important;color:#526176!important}
+.workspace-light .job,.workspace-light details,.workspace-light .xevent,.workspace-light .av-top,.workspace-light .av-user{border-color:#e2e8f0!important}
+.workspace-light th,.workspace-light td{border-color:#e2e8f0!important;color:#142235}
+.workspace-light th{background:#f1f5f9!important;color:#42536a!important}
+.workspace-light tbody tr:hover{background:#f8fafc!important}
+.workspace-light input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.workspace-light select,.workspace-light textarea{background:#fff!important;color:#142235!important;border:1px solid #b8c4d2!important;max-width:100%;color-scheme:light}
+.workspace-light input::placeholder,.workspace-light textarea::placeholder{color:#64748b;opacity:1}
+.workspace-light button,.workspace-light .btn:not(.secondary){background:#e9bb77!important;color:#142235!important;border-color:#d2a15d!important}
+.workspace-light button:hover,.workspace-light .btn:not(.secondary):hover{background:#f3cf98!important}
+.workspace-light .av-footer button{background:#fff!important;color:#142235!important;border:1px solid #cbd5e1!important}
+.workspace-light .av-top a,.workspace-light .av-stats a,.workspace-light .av-quick a,.workspace-light .goldlink,.workspace-light .export7,.workspace-light .blink,.workspace-light .btotal,.workspace-light .xevent a,.workspace-light .w84card a,.workspace-light main summary{color:#80591d!important}
+.workspace-light .av-quick a{background:#fff!important;border-color:#e2e8f0!important}
+.workspace-light .status{background:#f1f5f9;color:#42536a!important;border-color:#cbd5e1!important}
+.workspace-light .status.pending{background:#fff3db;color:#80591d!important}
+.workspace-light .status.completed,.workspace-light .status.approved,.workspace-light .status.confirmed,.workspace-light .status.verified{background:#e5f5ec;color:#17623b!important}
+.workspace-light .status.cancelled,.workspace-light .status.rejected{background:#fee9e7;color:#9a3434!important}
+.workspace-light .status.in_progress{background:#e6eefc;color:#315a9a!important}
+.workspace-light .notice,.workspace-light .success{background:#e5f5ec;color:#17623b!important;border-color:#a6d4b9!important}
+.workspace-light .error,.workspace-light .notice.error{background:#fee9e7;color:#9a3434!important;border-color:#e6b2ad!important}
+.workspace-light .portal-switch{background:#fff!important;color:#80591d!important;border-color:#d9c5a5!important}
+.workspace-light .portal-switch [aria-current=page]{background:#f8efdf!important;color:#80591d!important}
+.workspace-light .portal-switch [aria-current=page] small{color:#80591d!important}
+.workspace-light.customer-premium main>header{background:#fff!important;color:#142235!important;border:1px solid #e2e8f0!important}
+.workspace-light.customer-premium main>header p,.workspace-light.customer-premium .overview-hero p,.workspace-light.dash main>p,.workspace-light.dash article p{color:#526176!important}
+.workspace-light.customer-premium .overview-hero{min-height:0;background:#fff!important;border-left:3px solid #d3a15f!important}
+.workspace-light.customer-premium .workspace-tag{background:#eef2f6!important;color:#526176!important}
+.workspace-light .av-track i,.workspace-light .av-column i{background:#c69a52}
+.workspace-light .av-track .completed{background:#39845f}.workspace-light .av-track .cancelled{background:#b85b5b}.workspace-light .av-track .confirmed{background:#527db3}
+.workspace-light .revenue-track{background:#eef2f6!important}
+.workspace-light :focus-visible{outline:2px solid #80591d;outline-offset:3px}
+@media print{body.workspace-light{background:#fff!important}.workspace-light section,.workspace-light article{box-shadow:none!important}}
