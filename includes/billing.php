@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__.'/phase5.php';
+require_once __DIR__.'/tow_billing.php';
 function bmoney($n):string{return 'RM '.number_format((float)$n,2);}
 function bcents($v):int { $v=(string)$v; p5need((bool)preg_match('/^\d{1,8}(?:\.\d{1,2})?$/D',$v),'Invalid price.'); $a=explode('.',$v);return (int)$a[0]*100+(int)str_pad($a[1]??'',2,'0'); }
 function bdec(int $n):string{return sprintf('%d.%02d',intdiv($n,100),$n%100);}
@@ -11,6 +12,7 @@ function bissue(int $a,int $uid,string $labour,array $prices,array $included):in
  $lines=[['Service and labour: '.$job['service_name'],1,bcents($labour)]];
  foreach(bitems($a) as $r){$id=$r['part_usage_id'];p5need(isset($prices[$id]),'Review every part price.');$lines[]=[$r['part_name'],(int)$r['quantity'],isset($included[$id])?0:bcents($prices[$id])];}
  foreach(p5rows("SELECT description,price FROM repair_requests WHERE appointment_id=? AND status='approved'",[$a]) as $r)$lines[]=['Approved repair: '.$r['description'],1,bcents($r['price'])];
+ $tow=tow_invoice_line($a);if($tow)$lines[]=['Vehicle towing / TOW-'.$tow['request_id'],1,bcents($tow['total'])];
  $total=0;foreach($lines as $l){$total+=$l[1]*$l[2];p5need($total<=999999999999,'Invoice total too large.');}p5need($total>0,'Invoice total must be positive.');
  p5run('INSERT INTO billing_invoices(appointment_id,customer_name,vehicle_label,total,issued_by) VALUES(?,?,?,?,?)',[$a,$job['customer_name'],$job['brand'].' '.$job['model'].' / '.$job['plate_number'],bdec($total),$uid]);$id=(int)db()->lastInsertId();foreach($lines as $l)p5run('INSERT INTO billing_items(invoice_id,description,quantity,unit_price) VALUES(?,?,?,?)',[$id,$l[0],$l[1],bdec($l[2])]);baudit($uid,'invoice_issue',$id);return $id;
 }

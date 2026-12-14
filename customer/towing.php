@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/../includes/tow_billing.php';
 require_once __DIR__.'/../includes/phase5.php';
 require_once __DIR__.'/../includes/schedule.php';
 require_once __DIR__.'/../includes/tow_tracking.php';
@@ -33,4 +34,4 @@ $stage=tow_stage($r);$steps=['pending','confirmed','dispatched','assigned','en_r
 <div class="tow-info"><div><small>Destination</small><strong><?=h5($r['branch_name'])?></strong></div><div><small>Requested pickup</small><strong><?=h5($r['pickup_date'].' · '.schedule_label($r['pickup_time']))?></strong></div><div><small>Tow truck</small><strong><?=h5($r['truck_plate']??'Not assigned yet')?></strong></div><div><small>Driver</small><strong><?=h5($r['driver_name']??'Not assigned yet')?></strong></div></div>
 <p><strong>Pickup address:</strong> <?=h5($r['pickup_address'])?></p>
 <?php if($cancelled):?><p class="tow-cancel">This pickup has been cancelled. Contact your workshop for assistance.</p><?php else:?><ol class="tow-steps"><?php foreach($steps as $i=>$step):?><li class="<?=$position!==false&&$i<$position?'done':($step===$stage?'current':'waiting')?>" <?=$step===$stage?'aria-current="step"':''?>><span class="tow-dot"><?=$position!==false&&$i<$position?'&#10003;':$i+1?></span><div><strong><?=h5(tow_label($step))?></strong><?php if($step==='pending'):?><small><?=h5($r['created_at'])?></small><?php elseif($step==='dispatched'&&$r['dispatched_at']):?><small><?=h5($r['dispatched_at'])?></small><?php elseif($step==='delivered'&&$r['finished_at']):?><small><?=h5($r['finished_at'])?></small><?php elseif($step===$stage&&$r['updated_at']):?><small>Updated <?=h5($r['updated_at'])?></small><?php endif;?></div></li><?php endforeach;?></ol><?php endif;?>
-<p class="tow-note">Status is updated by workshop staff. This is not live GPS tracking. Earlier stages may be skipped by an administrator.</p></article><?php endforeach;?></section><?php p5end();
+<?php $tc=tow_charge((int)$r['request_id']);if($tc):?><p><strong>Towing charge:</strong> RM <?=h5(number_format((float)$tc['total'],2))?> · <?=h5($tc['distance_km'])?> km. Included in linked repair invoice when issued.</p><?php endif;?><p class="tow-note">Status is updated by workshop staff. This is not live GPS tracking. Earlier stages may be skipped by an administrator.</p></article><?php endforeach;?></section><?php p5end();
