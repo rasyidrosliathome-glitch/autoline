@@ -1,0 +1,33 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'){http_response_code(403);exit;}
+require __DIR__.'/../config/database.php';
+date_default_timezone_set('Asia/Kuala_Lumpur');
+$db=Database::connect();
+function q($sql,$args=[]){global $db;$s=$db->prepare($sql);$s->execute($args);return $s;}
+function add($table,$data){global $db;q('INSERT INTO `'.$table.'` (`'.implode('`,`',array_keys($data)).'`) VALUES ('.implode(',',array_fill(0,count($data),'?')).')',array_values($data));return (int)$db->lastInsertId();}
+function need($ok,$msg){if(!$ok)throw new RuntimeException($msg);}
+echo "Local demonstration only. Adds six driver accounts and 30 towing requests using existing demo vehicles. Type SEED: ";
+if(trim(fgets(STDIN))!=='SEED')exit("Cancelled.\n");
+try{
+$db->beginTransaction();
+$admin=q("SELECT u.user_id FROM users u JOIN user_roles ur ON ur.user_id=u.user_id JOIN roles r ON r.role_id=ur.role_id WHERE r.role_name='admin' AND u.account_status='active' LIMIT 1 FOR UPDATE")->fetchColumn();need($admin,'Create an admin first.');
+need(!q("SELECT COUNT(*) FROM users WHERE email LIKE 'towdriver%@demo.autoline.test'")->fetchColumn(),'Phase 9.6 already seeded or demo driver emails occupied.');
+$vehicles=q("SELECT v.vehicle_id FROM vehicles v JOIN customers c ON c.customer_id=v.customer_id JOIN users u ON u.user_id=c.user_id WHERE u.email LIKE 'customer%@demo.autoline.test' AND u.account_status='active' ORDER BY v.vehicle_id")->fetchAll(PDO::FETCH_COLUMN);need(count($vehicles)>=1,'Run the original demo seeder first.');
+$branches=q("SELECT branch_id,branch_name FROM branches WHERE branch_status='active' ORDER BY branch_id LIMIT 3")->fetchAll();need(count($branches)===3,'Three active branches required.');
+$trucks=[];foreach($branches as $b){$t=q('SELECT t.truck_id FROM tow_trucks t WHERE t.branch_id=? AND t.maintenance=0 AND NOT EXISTS(SELECT 1 FROM tow_dispatches d WHERE d.active_truck_id=t.truck_id) ORDER BY t.truck_id FOR UPDATE',[$b['branch_id']])->fetchAll(PDO::FETCH_COLUMN);need(count($t)>=1,'Each branch needs one free truck.');$trucks[]=$t;}
+$role=q("SELECT role_id FROM roles WHERE role_name='driver'")->fetchColumn();need($role,'Import Phase 9.3 first.');
+$service=q('SELECT service_id FROM service_categories WHERE active=1 ORDER BY service_id LIMIT 1')->fetchColumn();need($service,'No active service.');
+$rate=q('SELECT * FROM tow_rates WHERE rate_id=1')->fetch();need($rate,'Import Phase 9.5 first.');
+$drivers=[];$pw='AutolineDemo!2026';foreach(['Amir Hakim','Faizal Rahman','Jason Lim','Ravi Kumar','Syafiq Hassan','Daniel Wong'] as $i=>$name){$uid=add('users',['full_name'=>$name,'email'=>sprintf('towdriver%02d@demo.autoline.test',$i+1),'password_hash'=>password_hash($pw,PASSWORD_DEFAULT),'role'=>'driver']);add('user_roles',['user_id'=>$uid,'role_id'=>$role]);add('employees',['user_id'=>$uid,'employee_code'=>'DRV-'.$uid,'job_title'=>'Tow truck driver','hired_at'=>date('Y-m-d')]);$drivers[]=$uid;}
+for($i=0;$i<30;$i++){
+$bi=$i%3;$b=$branches[$bi];$v=$vehicles[$i%count($vehicles)];$del=$i<15;$active=$i>=15&&$i<18;$cancel=$i>=27;$status=$cancel?'cancelled':($i>=22?'pending':'confirmed');
+$day=$del?date('Y-m-d',strtotime('-'.(20-$i).' days')):($active||$cancel?date('Y-m-d'):date('Y-m-d',strtotime('+'.(1+$i%5).' days')));
+if(!$del&&!$active&&!$cancel){while(q('SELECT COUNT(*) FROM workshop_closures WHERE branch_id=? AND closure_date=?',[$b['branch_id'],$day])->fetchColumn()){$day=date('Y-m-d',strtotime($day.' +1 day'));}}
+$time='10:00:00';$stamp=$day.' '.$time;$problem=['Engine cannot start','Battery failure','Engine overheating','Damaged tyre','Transmission issue'][$i%5];
+$r=add('towing_requests',['vehicle_id'=>$v,'branch_id'=>$b['branch_id'],'pickup_address'=>$b['branch_name'].' area, Selangor (fictional demo location)','contact_phone'=>'0000000000','problem'=>$problem,'pickup_date'=>$day,'pickup_time'=>$time,'preference'=>$active?'urgent':'scheduled','status'=>$status,'created_at'=>$del?$stamp:date('Y-m-d H:i:s')]);
+if($del||$active){$truck=$trucks[$bi][0];$driver=$drivers[$bi*2+($del?$i%2:0)];$finish=$del?$day.' 11:00:00':null;add('tow_dispatches',['request_id'=>$r,'truck_id'=>$truck,'active_truck_id'=>$active?$truck:null,'dispatched_at'=>$del?$stamp:date('Y-m-d H:i:s'),'finished_at'=>$finish,'outcome'=>$del?'delivered':'active']);add('tow_driver_jobs',['request_id'=>$r,'driver_id'=>$driver,'active_driver_id'=>$active?$driver:null,'stage'=>$del?'delivered':['en_route','arrived','collected'][$bi],'updated_at'=>$finish??date('Y-m-d H:i:s')]);}
+if($del){$a=add('appointments',['vehicle_id'=>$v,'branch_id'=>$b['branch_id'],'service_id'=>$service,'appointment_date'=>$day,'appointment_time'=>'11:00:00','notes'=>'Phase 9.6 demo towing TOW-'.$r,'status'=>'completed','created_at'=>$stamp]);add('repair_tasks',['appointment_id'=>$a,'task_name'=>'Vehicle inspection and diagnostic service','status'=>'completed']);add('repair_updates',['appointment_id'=>$a,'task_name'=>'Vehicle inspection and diagnostic service','status'=>'completed','message'=>'Demo inspection completed.','created_at'=>$day.' 12:00:00']);$km=8+$i*2;$total=round((float)$rate['base_fee']+max(0,$km-(int)$rate['included_km'])*(float)$rate['per_km'],2);need($total<=99999999.99,'Towing rate exceeds demo charge limit.');add('tow_charges',['request_id'=>$r,'appointment_id'=>$a,'distance_km'=>$km,'base_fee'=>$rate['base_fee'],'included_km'=>$rate['included_km'],'per_km'=>$rate['per_km'],'extra_fee'=>0,'total'=>$total]);if($i<10){$owner=q('SELECT u.full_name,v.brand,v.model,v.plate_number FROM vehicles v JOIN customers c ON c.customer_id=v.customer_id JOIN users u ON u.user_id=c.user_id WHERE v.vehicle_id=?',[$v])->fetch();$inv=add('billing_invoices',['appointment_id'=>$a,'customer_name'=>$owner['full_name'],'vehicle_label'=>$owner['brand'].' '.$owner['model'].' / '.$owner['plate_number'],'total'=>$total+80,'issued_by'=>$admin,'issued_at'=>$day.' 13:00:00']);add('billing_items',['invoice_id'=>$inv,'description'=>'Vehicle towing / TOW-'.$r,'quantity'=>1,'unit_price'=>$total]);add('billing_items',['invoice_id'=>$inv,'description'=>'Service and labour','quantity'=>1,'unit_price'=>80]);if($i<7){$paid=$i<5;add('billing_payments',['invoice_id'=>$inv,'method'=>'card_demo','amount'=>$total+80,'status'=>$paid?'verified':'pending','submitted_at'=>$day.' 14:00:00','verified_at'=>$paid?$day.' 15:00:00':null,'verified_by'=>$paid?$admin:null]);}}}
+}
+add('audit_logs',['actor_id'=>$admin,'action'=>'Demo towing seed','target'=>'Phase 9.6: 30 pickups']);$db->commit();echo "Seed complete: 6 drivers, 30 requests, 15 appointments and charges, 10 invoices. Password: $pw\n";
+}catch(Throwable $e){if($db->inTransaction())$db->rollBack();fwrite(STDERR,'Rolled back: '.$e->getMessage()."\n");exit(1);}
