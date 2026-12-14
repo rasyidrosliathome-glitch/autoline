@@ -1,0 +1,45 @@
+/* Autoline Signature: replaces the previous full-dark override. Public pages retain their original styling. */
+@media screen {
+body.workspace-light{color-scheme:light;--bg:#f4f2ed;--panel:#fff;--ink:#172638;--muted:#526174;--gold:#80591d;--premium-ink:#172638;--premium-line:#deded8;background:#f4f2ed!important;color:#172638!important;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body.workspace-light aside{background:linear-gradient(165deg,#18283b,#101b29 75%)!important;color:#f4f1ea!important;border-right:1px solid #29394b!important;scrollbar-color:#526174 #172638}
+body.workspace-light aside :is(.logo,.brand){color:#fff!important;letter-spacing:2px}
+body.workspace-light aside :is(.logo,.brand) b{background:#e9bb77!important;color:#172638!important}
+body.workspace-light aside :is(small,p,summary),body.workspace-light aside a:not(.logo):not(.brand){color:#c6d2df!important}
+body.workspace-light aside details{border-color:#ffffff18!important}
+body.workspace-light aside a:not(.logo):not(.brand){border-radius:8px;transition:background .15s,color .15s}
+body.workspace-light aside a.active,body.workspace-light aside a[aria-current=page],body.workspace-light aside a:hover{background:#344052!important;color:#ffe0a8!important;border-color:#e9bb77!important}
+body.workspace-light aside a.active .nav-icon{color:#ffe0a8!important}
+body.workspace-light aside button,body.workspace-light aside .av-footer button{background:transparent!important;color:#f4f1ea!important;border:1px solid #64748b!important}
+body.workspace-light aside .portal-switch{background:#223247!important;border-color:#526174!important;color:#ffe0a8!important}
+body.workspace-light main{color:#172638;min-width:0}
+body.workspace-light main :is(h1,h2,h3){color:#172638!important;letter-spacing:-.025em}
+body.workspace-light main h1{font-family:Georgia,serif;font-weight:500}
+body.workspace-light main :is(.eyebrow){color:#80591d!important;font-weight:700;letter-spacing:.13em}
+body.workspace-light main :is(section,.stats article,.dash-grid article,.xpanel,.w84card),body.workspace-light.customer-premium main article{background:#fff!important;border:1px solid #deded8!important;border-radius:14px;box-shadow:0 4px 16px #17263806;color:#172638!important}
+body.workspace-light main :is(.stats article,.ex-kpis article,.towcards article){border-top:3px solid #c49a5d!important}
+body.workspace-light main :is(.av-top,.workspace-topbar){border-color:#d8d9d4!important}
+body.workspace-light main :is(th,td){border-color:#e5e5df!important;color:#172638}
+body.workspace-light main th{background:#eeeee9!important;color:#34465a!important;font-weight:700}
+body.workspace-light main tbody tr:hover{background:#f8f5ee!important}
+body.workspace-light main :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){background:#fff!important;color:#172638!important;border:1px solid #b6bdc5!important;border-radius:8px;min-height:40px;color-scheme:light}
+body.workspace-light main :is(input,textarea)::placeholder{color:#64748b;opacity:1}
+body.workspace-light main :is(button,.btn:not(.secondary)){background:#e9bb77!important;color:#172638!important;border-color:#c99c5d!important;border-radius:8px;font-weight:650}
+body.workspace-light main :is(button,.btn:not(.secondary)):hover{background:#f3cf98!important}
+body.workspace-light main button:disabled{opacity:.55;cursor:not-allowed}
+body.workspace-light main :is(.secondary,.ex-export,.ex-filter a,.ex-jump a,.tow-nav a,.av-quick a){background:#fff!important;color:#34465a!important;border:1px solid #c9cdd0!important;border-radius:8px}
+body.workspace-light main :is(.ex-jump a,.tow-nav a,.av-quick a):hover{background:#f7ecd9!important;color:#684718!important}
+body.workspace-light main :is(.ex-dashboard .ex-hero,.tow-hero,.overview-hero){background:linear-gradient(120deg,#172638,#30465a)!important;color:#f5f7fa!important;border:1px solid #34465a!important;border-radius:16px;box-shadow:0 8px 20px #17263815}
+body.workspace-light main :is(.ex-hero,.tow-hero,.overview-hero) :is(h1,h2,h3,strong){color:#fff!important;-webkit-text-fill-color:#fff!important}
+body.workspace-light main :is(.ex-hero,.tow-hero,.overview-hero) :is(small,.eyebrow){color:#f5cf95!important;-webkit-text-fill-color:#f5cf95!important}
+body.workspace-light main :is(.ex-hero,.tow-hero,.overview-hero) p{color:#e0e7ef!important}
+body.workspace-light main :is(.ex-hero,.tow-hero,.overview-hero) :is(button,.btn,a){background:#e9bb77!important;color:#172638!important}
+body.workspace-light .ex-dashboard{--navy:#172638;--muted:#526174}
+body.workspace-light main .ex-dashboard nav.ex-jump>a{color:#172638!important;background:#fff!important;border-color:#c9cdd0!important}
+body.workspace-light main .ex-dashboard nav.ex-jump>a:hover{background:#f7ecd9!important;color:#684718!important}
+body.workspace-light main .ex-dashboard .ex-filter input[type=date]{color-scheme:light!important;background:#fff!important;color:#172638!important}
+body.workspace-light main :is(.status.delivered,.status.verified,.status.completed){background:#e5f5ec!important;color:#17623b!important}
+body.workspace-light main :is(.status.en_route,.status.arrived,.status.collected,.status.in_progress){background:#e6eefc!important;color:#315a9a!important}
+body.workspace-light :focus-visible{outline:2px solid #a36e25!important;outline-offset:3px}
+body.workspace-light aside :focus-visible{outline-color:#ffe0a8!important}
+@media(prefers-reduced-motion:reduce){body.workspace-light aside a{transition:none}}
+}
