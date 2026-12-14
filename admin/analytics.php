@@ -26,7 +26,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  }catch(Throwable $ex){if($p->inTransaction())$p->rollBack();$error=$ex instanceof InvalidArgumentException?$ex->getMessage():'Unable to save roles.';error_log($ex->getMessage());}
 }
 if($view==='roles'){
- layout7($u,'employees','Employee roles.');p5message($error);
+ layout7($u,'roles','Employee roles.');p5message($error);
  echo '<section><p>Assign mechanic and inventory access to existing staff. Administrator and customer accounts are protected.</p></section>';
  foreach(p5rows("SELECT u.user_id,u.full_name,u.email,em.employee_code FROM users u JOIN employees em ON em.user_id=u.user_id WHERE u.role IN ('mechanic','inventory') AND NOT EXISTS(SELECT 1 FROM user_roles ur JOIN roles r ON r.role_id=ur.role_id WHERE ur.user_id=u.user_id AND r.role_name IN ('admin','customer')) ORDER BY u.full_name") as $r){
  $roles=array_column(p5rows('SELECT r.role_name FROM user_roles ur JOIN roles r ON r.role_id=ur.role_id WHERE ur.user_id=?',[$r['user_id']]),'role_name');
@@ -54,7 +54,7 @@ $data=[];foreach($reports as $key=>$query)$data[$key]=p5rows(...$query);
 function sum85($rows,$key){return array_sum(array_column($rows,$key));}
 function rm85($v){return 'RM '.number_format((float)$v,2);}
 $reviews=sum85($data['feedback'],'reviews');$weighted=0;foreach($data['feedback'] as $r)$weighted+=$r['rating']*$r['reviews'];
-layout7($u,'overview','Executive intelligence.');
+layout7($u,'analytics','Executive intelligence.');
 ?>
 <section><form method="get" class="form7"><label>From<input type="date" name="from" value="<?=h5($from)?>" required></label><label>To<input type="date" name="to" value="<?=h5($to)?>" required></label><button>Apply period</button></form><p class="muted">Appointments use scheduled dates; receipts use verification dates; feedback and applications use submission dates. Inventory and outstanding invoices are current snapshots.</p></section>
 <div class="stats"><?php foreach(['Counter receipts (period)'=>rm85(sum85($data['revenue'],'counter_receipts')),'Simulated receipts (period)'=>rm85(sum85($data['revenue'],'simulated_receipts')),'Outstanding (current)'=>rm85(sum85($data['outstanding'],'outstanding')),'Stock valuation (current)'=>rm85(sum85($data['inventory'],'stock_value')),'Appointments (period)'=>sum85($data['appointments'],'total'),'Completed (scheduled in period)'=>sum85(array_filter($data['appointments'],fn($r)=>$r['status']==='completed'),'total'),'Average rating (period)'=>$reviews?number_format($weighted/$reviews,1).' / 5':'No reviews','Active customers (period)'=>$data['customers'][0]['active_customers'],'Applications (period)'=>sum85($data['recruitment'],'applications'),'Low stock (current)'=>count(array_filter($data['inventory'],fn($r)=>$r['stock']<=$r['reorder_level']))] as $label=>$value):?><article><small><?=h5($label)?></small><strong><?=h5($value)?></strong></article><?php endforeach;?></div>
