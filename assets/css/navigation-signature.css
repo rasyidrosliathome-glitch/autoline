@@ -77,3 +77,50 @@ body input[type=file]{display:block!important;width:100%;max-width:100%;min-widt
 body input[type=file]::file-selector-button{appearance:none;border:1px solid #172638!important;border-radius:7px!important;background:#172638!important;color:#fff!important;padding:10px 14px!important;margin:0 12px 0 0!important;font:inherit!important;font-weight:650!important;cursor:pointer!important;transition:background .15s}
 body input[type=file]::file-selector-button:hover{background:#30465a!important}body input[type=file]:focus-visible{outline:2px solid #b7873f!important;outline-offset:3px}body input[type=file]:disabled{opacity:.55;cursor:not-allowed}
 }
+
+/* Mobile finalization: desktop styles are untouched. */
+@media screen and (max-width: 900px){
+body.signature-navigation :is(.p5-shell,.shell,.customer-shell){display:block!important;grid-template-columns:minmax(0,1fr)!important}
+body.signature-navigation main{margin-left:0!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box;padding-inline:16px!important}
+body.signature-navigation main .sig-toggle{display:inline-flex!important;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+body.signature-navigation .sig-sidebar{display:none!important}
+body.signature-navigation.sig-open .sig-sidebar{display:flex!important;flex-direction:column;position:fixed!important;inset:0 auto 0 0!important;width:min(320px,85vw)!important;height:100vh!important;height:100dvh!important;z-index:1000;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 0 0 100vmax #101c2a66}
+body.signature-navigation.sig-open{overflow:hidden}
+body.signature-navigation main :is(section,article,form,fieldset){min-width:0;max-width:100%;box-sizing:border-box}
+body.signature-navigation main :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){max-width:100%;min-width:0;box-sizing:border-box;font-size:16px}
+body.signature-navigation main :is(img,canvas,video){max-width:100%}
+body.signature-navigation .mobile-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch}
+body.signature-navigation .mobile-table-scroll>table{min-width:600px}
+body.signature-navigation main dialog{box-sizing:border-box;width:min(94vw,640px)!important;max-width:94vw!important;max-height:88vh!important;max-height:88dvh!important;overflow:auto!important;overscroll-behavior:contain}
+body.signature-navigation main :is(.appt-filter,.ec-filter,.dop-filter,.fleet-tools){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.signature-navigation main :is(.appt-refined .job,.mv3 .mv-job,.cc-row,.aov3 .aov3-grid,.dop-queue){grid-template-columns:minmax(0,1fr)!important}
+body.signature-navigation main :is(.av-directory .av-grid,.ec .ec-list,.fleet-grid,.dop-grid,.ab-kpis,.cc-stats,.cc-vehicles,.aov3 .aov3-metrics,.appt-refined .stats,.mv3 .mv-stats){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media screen and (max-width:540px){
+body.signature-navigation main{padding-inline:12px!important}
+body.signature-navigation main .sig-top{flex-wrap:nowrap!important;gap:6px!important}
+body.signature-navigation .sig-top .sig-crumb{flex:1;min-width:0;overflow-wrap:anywhere}
+body.signature-navigation .sig-top .sig-user-text{display:none!important}
+body.signature-navigation .sig-top .sig-notice{min-height:44px;min-width:44px;justify-content:center}
+body.signature-navigation main :is(.av-directory .av-grid,.ec .ec-list,.fleet-grid,.dop-grid,.cc-vehicles,.ec-form,.appt-filter,.ec-filter,.dop-filter,.fleet-tools,.mv3 .mv-grid){grid-template-columns:minmax(0,1fr)!important}
+body.signature-navigation main :is(.ap-action,.av-facts){min-width:0;overflow-wrap:anywhere}
+body.signature-navigation main :is(.ab-kpis,.cc-stats,.aov3 .aov3-metrics,.appt-refined .stats,.mv3 .mv-stats){gap:8px!important}
+}
+
+/* Final workspace design tokens; preserve specialized card and photo layouts. */
+@media screen {
+body.workspace-light{--autoline-ink:#172638;--autoline-line:#d8dfe7;--autoline-gold:#e9bb77;--autoline-radius:12px;--autoline-focus:#92621e}
+body.workspace-light main :is(h1,h2,h3){letter-spacing:-.025em;line-height:1.25}
+body.workspace-light main h1{font-size:clamp(25px,2.5vw,34px)}
+body.workspace-light main :is(section,.xpanel,.w84card,.stats article){border-color:var(--autoline-line)!important;border-radius:var(--autoline-radius)}
+body.workspace-light main :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),select,textarea){border-radius:8px;min-height:42px;box-sizing:border-box}
+body.workspace-light main :is(button,.btn,.button){border-radius:8px;line-height:1.35;font-weight:600}
+body.workspace-light main :is(button,.btn,.button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--autoline-focus);outline-offset:3px}
+body.workspace-light main :is(button,input,select,textarea):disabled{cursor:not-allowed;opacity:.65}
+body.workspace-light main th{font-size:12px;font-weight:700;letter-spacing:.015em}
+body.workspace-light main :is(th,td){border-bottom-color:var(--autoline-line)!important}
+body.workspace-light main :is(.pagination,.pager){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+body.workspace-light main :is(.pagination,.pager) a{border-radius:8px}
+body.workspace-light main dialog{border:1px solid var(--autoline-line);border-radius:16px;box-shadow:0 20px 60px #17263830}
+body.workspace-light main dialog::backdrop{background:#17263866}
+}
