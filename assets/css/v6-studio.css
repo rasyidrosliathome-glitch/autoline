@@ -1,0 +1,39 @@
+/* Autoline V6: shared visual layer, no changes to business rules. */
+@media screen {
+body.workspace-light{--v6-ink:#182a3c;--v6-gold:#e9bb77;--v6-line:#d9dfe4;background:#f3f5f7!important;color:var(--v6-ink)!important}
+body.workspace-light.signature-navigation .sig-sidebar{background:#fff!important;border-right:1px solid #dce2e7!important;box-shadow:4px 0 20px #17263806}
+body.workspace-light.signature-navigation .sig-sidebar :is(.logo,.brand){color:#172638!important}
+body.workspace-light.signature-navigation .sig-sidebar :is(.sig-group-label,summary,small){color:#59697a!important}
+body.workspace-light.signature-navigation .sig-sidebar .sig-link{color:#34475b!important;border-radius:9px!important}
+body.workspace-light.signature-navigation .sig-sidebar .sig-link:is(.active,[aria-current=page]){background:#182a3c!important;color:#fff!important;border-left-color:#e9bb77!important;box-shadow:0 4px 12px #182a3c18}
+body.workspace-light.signature-navigation .sig-sidebar .sig-link:not(.active):not([aria-current=page]):hover{background:#f3eee4!important;color:#684718!important}
+body.workspace-light.signature-navigation .sig-sidebar .sig-logout{background:#fff!important;color:#182a3c!important;border:1px solid #d9dfe4!important}
+body.workspace-light.signature-navigation main .sig-top{border-radius:14px!important;border-color:#dce2e7!important;box-shadow:0 5px 18px #182a3c08;padding-block:14px!important}
+body.workspace-light main :is(h1,h2,h3){letter-spacing:-.035em;line-height:1.2}
+body.workspace-light main h1{font-size:clamp(27px,2.6vw,36px)}
+body.workspace-light main :is(section,.xpanel,.w84card,.stats article,.job,.team-person){border-color:#d9dfe4!important;border-radius:14px;box-shadow:0 5px 18px #182a3c07}
+body.workspace-light main :is(.stats article,.aov3-metrics article){border-top:3px solid #d5b47e!important}
+body.workspace-light main :is(.stats strong,.aov3-metrics strong){font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+body.workspace-light main :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),select,textarea){border-radius:9px;min-height:44px;border-color:#cbd4dd!important}
+body.workspace-light main :is(button,.btn,.button){border-radius:9px;letter-spacing:0;font-weight:650}
+body.workspace-light main :is(button,.btn,.button,a,input,select,textarea,summary):focus-visible,.public-v2 :is(a,button,input,select,textarea):focus-visible{outline:2px solid #a5742e!important;outline-offset:3px}
+body.workspace-light main th{background:#f1f4f7!important;color:#34475b!important;font-size:12px;letter-spacing:.025em}
+body.workspace-light main td{border-bottom-color:#e0e5ea!important}
+body.workspace-light main tbody tr:hover{background:#f7f8fa}
+body.workspace-light main dialog{border-radius:18px;box-shadow:0 24px 80px #17263835}
+.public-v2{--v6-hero:url('/autoline/assets/images/public/v6-workshop.webp')}
+.public-v2 .cinema::before{background:linear-gradient(90deg,#080e18ed 0%,#080e18a8 45%,#080e1838 100%),var(--v6-hero) center/cover!important}
+.public-v2 .auth-side{background:linear-gradient(0deg,#0b111ae8,transparent),var(--v6-hero) center/cover!important}
+.public-v2 .cinema h1{letter-spacing:-.075em;text-wrap:balance}
+.public-v2 .cinema p{max-width:530px}
+.public-v2 .editorial h2,.public-v2 .page-hero h1{letter-spacing:-.045em;text-wrap:balance}
+.public-v2 :is(.ap-card,.team-person,.values-grid article,.contact-form,.application-form){border-radius:16px!important;border-color:#d9d7d0!important;box-shadow:0 8px 24px #17263809}
+.public-v2 .team-person{overflow:hidden}
+.public-v2 .team-group-heading{border-bottom:1px solid #d5c4a7;padding-bottom:18px}
+.public-v2 .button{border-radius:7px!important;font-weight:650}
+.public-v2 .button-primary{background:#e9bb77!important;color:#172638!important}
+.public-v2 .button-primary:hover{background:#f2d29e!important}
+.public-v2 :is(.contact-form,.application-form,.auth-panel) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),select,textarea){border-radius:9px;min-height:44px}
+@media (prefers-reduced-motion:reduce){.public-v2 .cinema::before,.public-v2 .cinema-copy{animation:none!important}}
+@media(max-width:540px){body.workspace-light main h1{font-size:26px}.public-v2 .cinema h1{font-size:clamp(3rem,12vw,5rem)}}
+}
