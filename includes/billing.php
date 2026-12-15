@@ -5,12 +5,12 @@ function bmoney($n):string{return 'RM '.number_format((float)$n,2);}
 function bcents($v):int { $v=(string)$v; p5need((bool)preg_match('/^\d{1,8}(?:\.\d{1,2})?$/D',$v),'Invalid price.'); $a=explode('.',$v);return (int)$a[0]*100+(int)str_pad($a[1]??'',2,'0'); }
 function bdec(int $n):string{return sprintf('%d.%02d',intdiv($n,100),$n%100);}
 function baudit(int $uid,string $action,int $id):void{p5run('INSERT INTO audit_logs(actor_id,action,target) VALUES(?,?,?)',[$uid,$action,'Invoice #'.$id]);}
-function bitems(int $a):array{return p5rows('SELECT j.part_usage_id,j.part_name,j.quantity,COALESCE(bp.selling_price,ROUND(p.unit_cost*1.25,2)) AS price FROM job_parts j LEFT JOIN stock_transactions st ON st.part_usage_id=j.part_usage_id LEFT JOIN parts p ON p.part_id=st.part_id LEFT JOIN billing_prices bp ON bp.part_id=p.part_id WHERE j.appointment_id=? ORDER BY j.part_usage_id',[$a]);}
+function bitems(int $a):array{return p5rows('SELECT j.part_usage_id,j.part_name,j.quantity,EXISTS(SELECT 1 FROM quote_part_usage x WHERE x.part_usage_id=j.part_usage_id) AS quoted,COALESCE(bp.selling_price,ROUND(p.unit_cost*1.25,2)) AS price FROM job_parts j LEFT JOIN stock_transactions st ON st.part_usage_id=j.part_usage_id LEFT JOIN parts p ON p.part_id=st.part_id LEFT JOIN billing_prices bp ON bp.part_id=p.part_id WHERE j.appointment_id=? ORDER BY j.part_usage_id',[$a]);}
 function bissue(int $a,int $uid,string $labour,array $prices,array $included):int{
  $job=p5rows(P5_JOBS.' WHERE a.appointment_id=? FOR UPDATE',[$a])[0]??null;p5need($job!==null&&$job['status']==='completed','Only completed appointments can be billed.');
  p5need(!p5rows('SELECT invoice_id FROM billing_invoices WHERE appointment_id=?',[$a]),'Invoice already exists.');
  $lines=[['Service and labour: '.$job['service_name'],1,bcents($labour)]];
- foreach(bitems($a) as $r){$id=$r['part_usage_id'];p5need(isset($prices[$id]),'Review every part price.');$lines[]=[$r['part_name'],(int)$r['quantity'],isset($included[$id])?0:bcents($prices[$id])];}
+ foreach(bitems($a) as $r){$id=$r['part_usage_id'];p5need(isset($prices[$id]),'Review every part price.');$lines[]=[$r['part_name'],(int)$r['quantity'],($r['quoted']||isset($included[$id]))?0:bcents($prices[$id])];}
  foreach(p5rows("SELECT description,price FROM repair_requests WHERE appointment_id=? AND status='approved'",[$a]) as $r)$lines[]=['Approved repair: '.$r['description'],1,bcents($r['price'])];
  $tow=tow_invoice_line($a);if($tow)$lines[]=['Vehicle towing / TOW-'.$tow['request_id'],1,bcents($tow['total'])];
  $total=0;foreach($lines as $l){$total+=$l[1]*$l[2];p5need($total<=999999999999,'Invoice total too large.');}p5need($total>0,'Invoice total must be positive.');

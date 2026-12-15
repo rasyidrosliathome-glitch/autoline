@@ -1,0 +1,3 @@
+USE autoline_db;
+CREATE TABLE IF NOT EXISTS quote_lines (line_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,request_id INT UNSIGNED NOT NULL,description VARCHAR(255) NOT NULL,part_id INT UNSIGNED NULL,quantity INT UNSIGNED NOT NULL,unit_price DECIMAL(12,2) NOT NULL,FOREIGN KEY(request_id) REFERENCES repair_requests(request_id),FOREIGN KEY(part_id) REFERENCES parts(part_id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS quote_part_usage (part_usage_id INT UNSIGNED PRIMARY KEY,line_id INT UNSIGNED NOT NULL,FOREIGN KEY(part_usage_id) REFERENCES job_parts(part_usage_id),FOREIGN KEY(line_id) REFERENCES quote_lines(line_id)) ENGINE=InnoDB;

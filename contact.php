@@ -8,9 +8,9 @@ require_once __DIR__ . '/includes/header.php';
 <section class="signature-inner contact-intro page-hero page-hero-light"><div class="eyebrow">CONTACT US</div><h1>We're here to<br><span>help you move.</span></h1><p>Have a question about a service or need help with your workshop booking? Get in touch with the Autoline team.</p></section>
 <section class="section contact-layout ap-form-layout">
     <div class="contact-details"><div class="eyebrow">GET IN TOUCH</div><h2>Let's start<br>a conversation.</h2><p>Our demo service desk is available 8:00 AM to 6:00 PM, subject to workshop closure dates.</p>
-        <div class="contact-detail"><span>PHONE</span><strong>+60 3 XXXX XXXX (demo)</strong></div>
-        <div class="contact-detail"><span>EMAIL</span><strong>hello@autoline.example</strong></div>
-        <div class="contact-detail"><span>WORKSHOP LOCATION</span><strong>Kajang, Selangor</strong></div>
+        <div class="contact-detail"><span>PHONE</span><strong>+60 3-0000 0456</strong></div>
+        <div class="contact-detail"><span>EMAIL</span><strong>info@autoline.com.my</strong></div>
+        <div class="contact-detail"><span>WORKSHOP HQ LOCATION</span><strong>Kajang, Selangor</strong></div>
         <div class="ap-map"><iframe title="Map of Kajang, Selangor" src="https://maps.google.com/maps?q=Kajang%2C%20Selangor%2C%20Malaysia&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="ap-copy"><h3>Visit us</h3><p>Explore our demonstration branch areas.</p><a class="ap-location" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Kajang%2C+Selangor%2C+Malaysia">Kajang <span>↗</span></a><a class="ap-location" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Shah+Alam%2C+Selangor%2C+Malaysia">Shah Alam <span>↗</span></a><a class="ap-location" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Bangi%2C+Selangor%2C+Malaysia">Bangi <span>↗</span></a><small>Area locations only; no verified workshop address.</small></div></div>
     </div>
     <form class="contact-form" action="contact.php" method="post">
