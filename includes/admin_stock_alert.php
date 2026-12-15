@@ -1,0 +1,21 @@
+<?php
+function stock_alert_send($u,$id){
+ $r=p5rows('SELECT part_id,stock,reorder_level FROM parts WHERE part_id=? FOR UPDATE',[$id]);
+ p5need($r && $r[0]['stock']<$r[0]['reorder_level'],'This item no longer needs restocking.');
+ p5need((bool)p5rows("SELECT u.user_id FROM users u JOIN user_roles ur ON ur.user_id=u.user_id JOIN roles r ON r.role_id=ur.role_id WHERE u.account_status='active' AND r.role_name='inventory' LIMIT 1"),'No active inventory officer is available.');
+ p5need(!p5rows("SELECT audit_id FROM audit_logs WHERE action='stock_restock_alert' AND target=? AND created_at >= NOW() - INTERVAL 1 DAY LIMIT 1",['part:'.$id]),'Already notified within the last 24 hours.');
+ audit7($u,'stock_restock_alert','part:'.$id);
+}
+function stock_alert_panel(){
+ $rows=p5rows("SELECT p.*, (SELECT MAX(l.created_at) FROM audit_logs l WHERE l.action='stock_restock_alert' AND l.target=CONCAT('part:',p.part_id)) last_alert FROM parts p WHERE p.stock<p.reorder_level ORDER BY p.stock ASC,p.name");
+ $zero=count(array_filter($rows,fn($r)=>(int)$r['stock']===0));
+ ?>
+ <style>
+ .admin-v2 #low-stock{border:1px solid #c9c3b7!important;border-radius:14px;padding:24px;background:#fff!important;color:#172638!important;margin-bottom:24px}.stock-alert-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.stock-alert-head h2{margin:0 0 6px;color:#172638!important}.stock-alert-head p{margin:0;color:#526174!important}.stock-alert-count{display:flex;gap:10px;flex-wrap:wrap}.stock-alert-count span{background:#fbf0d9;color:#80591d;padding:9px 14px;border-radius:8px;font-weight:700}.stock-alert-count span:last-child{background:#fbe8e6;color:#9b332c}.stock-alert-table{overflow:auto;margin-top:20px}.stock-alert-table table{width:100%;border-collapse:collapse;min-width:690px}.stock-alert-table th,.stock-alert-table td{padding:13px 12px;text-align:left;border-bottom:1px solid #dedbd4;color:#172638!important}.stock-alert-table th{background:#f3f1ec!important;font-size:13px}.stock-alert-table small{display:block;color:#526174!important;margin-top:4px}.stock-alert-table form{margin:0!important}.stock-alert-table button{background:#e9bb77!important;color:#172638!important;padding:9px 12px!important;border-radius:7px!important;white-space:nowrap}.stock-alert-table button:disabled{opacity:.55;cursor:not-allowed}.stock-level{display:inline-block;padding:5px 9px;border-radius:6px;background:#fbf0d9;color:#80591d;font-weight:700}.stock-level.zero{background:#fbe8e6;color:#9b332c}.stock-alert-note{font-size:13px;color:#526174!important;margin:16px 0 0}
+ </style>
+ <section id="low-stock"><div class="stock-alert-head"><div><h2>Low stock alerts</h2><p>Review shortages and request replenishment from inventory officers.</p></div><div class="stock-alert-count"><span><?=count($rows)?> below reorder level</span><span><?=$zero?> out of stock</span></div></div>
+ <?php if(!$rows):?><p>All items are at or above their reorder levels.</p><?php else:?><div class="stock-alert-table"><table><thead><tr><th>Product</th><th>Available</th><th>Reorder level</th><th>Shortage</th><th>Action</th></tr></thead><tbody>
+ <?php foreach($rows as $r): $recent=$r['last_alert'] && strtotime($r['last_alert'])>time()-86400;?><tr><td><strong><?=h5($r['name'])?></strong><small><?=h5($r['sku'])?></small></td><td><span class="stock-level <?=((int)$r['stock']===0?'zero':'')?>"><?= (int)$r['stock']?> · <?=((int)$r['stock']===0?'Out of stock':'Low stock')?></span></td><td><?= (int)$r['reorder_level']?></td><td><?= (int)$r['reorder_level']-(int)$r['stock']?> units</td><td><form method="post" action="/autoline/admin/index.php?page=inventory"><?php p5token();?><input type="hidden" name="action" value="notify_stock"><input type="hidden" name="id" value="<?=(int)$r['part_id']?>"><button <?=$recent?'disabled':''?>><?=$recent?'Notified':'Notify inventory officers'?></button></form><?php if($r['last_alert']):?><small>Last sent: <?=h5($r['last_alert'])?></small><?php endif;?></td></tr><?php endforeach;?></tbody></table></div><?php endif;?>
+ <p class="stock-alert-note">Alerts appear in the inventory notification centre. Repeat alerts are limited to once per item every 24 hours. No purchase order is created automatically.</p></section>
+ <?php
+}

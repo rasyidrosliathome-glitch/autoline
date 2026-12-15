@@ -4,6 +4,7 @@ require_once __DIR__.'/../includes/phase5.php';
 require_once __DIR__.'/management.php';
 $u=require_role('admin');
 $view=$_GET['view']??'analytics';
+if($view==='roles')go('admin/employee_directory.php');
 $error='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
  verify_csrf(); $p=db();

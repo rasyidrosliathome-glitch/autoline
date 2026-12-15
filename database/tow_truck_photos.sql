@@ -1,0 +1,2 @@
+USE autoline_db;
+CREATE TABLE IF NOT EXISTS tow_truck_photos (truck_id INT UNSIGNED PRIMARY KEY, mime VARCHAR(30) NOT NULL, photo MEDIUMBLOB NOT NULL, FOREIGN KEY(truck_id) REFERENCES tow_trucks(truck_id) ON DELETE CASCADE) ENGINE=InnoDB;

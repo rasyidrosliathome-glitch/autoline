@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__.'/includes/phase5.php';require_once __DIR__.'/includes/employee_photos.php';
 $u=current_user();if(!$u)go('auth/login.php');$admin=in_array('admin',$u['roles'],true);$id=$admin?(int)($_GET['id']??$u['user_id']):(int)$u['user_id'];
+if($admin)go('admin/employee_directory.php?id='.$id);
 $d=p5rows('SELECT u.user_id,u.full_name,u.email,e.employee_code,e.job_title FROM users u JOIN employees e ON e.user_id=u.user_id WHERE u.user_id=?',[$id])[0]??null;if(!$d){http_response_code(403);exit('Employee access only.');}$error='';
 if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();try{ep_save($id);$_SESSION['p5flash']='Profile photo saved.';go('employee_profile.php?id='.$id);}catch(Throwable $e){$error=$e instanceof InvalidArgumentException?$e->getMessage():'Unable to save photo.';}}
 $role=$admin?'admin':(array_values(array_intersect($u['roles'],['driver','mechanic','inventory']))[0]??'mechanic');p5layout($u,$role,'Employee profile photo');p5message($error);?>
