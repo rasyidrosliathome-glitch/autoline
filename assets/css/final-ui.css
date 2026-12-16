@@ -1,0 +1,32 @@
+/* V8.0.5: additive screen-only polish. Preserve page-specific layouts and print styles. */
+@media screen {
+  body.workspace-light { color-scheme: light; }
+  body.workspace-light main { min-width: 0; }
+  body.workspace-light main h2 { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.3; }
+  body.workspace-light main h3 { line-height: 1.35; }
+  body.workspace-light main :is(p,td,dd) { overflow-wrap: anywhere; }
+  body.workspace-light main :is(td,th) { vertical-align: middle; line-height: 1.45; }
+  body.workspace-light main :is(.stats strong,.aov3-metrics strong,td) { font-variant-numeric: tabular-nums; }
+  body.workspace-light main :is(.status,.badge) { line-height: 1.35; }
+  body.workspace-light main :is(button,.btn,.button) { line-height: 1.4; }
+  body.workspace-light main :is(button,.btn,.button):not(:disabled):active { transform: none; }
+  body.workspace-light main :is(button,input,select,textarea):disabled { cursor: not-allowed; }
+  body.workspace-light main button:disabled { opacity: .65; }
+  body.workspace-light main :is(input,select,textarea) { max-width: 100%; }
+  body.workspace-light main textarea { resize: vertical; }
+  body.workspace-light main :is(input,textarea)::placeholder { opacity: 1; color: #64748b; }
+  body.workspace-light main :is(.scroll,.bscroll,.ab-scroll,.mobile-table-scroll,.ex-chart-scroll) { max-width: 100%; overflow-x: auto; }
+  body.workspace-light :is(a,button,input,select,textarea,summary):focus-visible { outline: 2px solid #92601c !important; outline-offset: 3px; }
+  body.public-v2 :is(a,button,input,select,textarea,summary):focus-visible { outline: 2px solid #d6a75f !important; outline-offset: 3px; }
+  body.public-v2 :is(.contact-form,.application-form,.auth-panel) :is(input,textarea,select) { max-width: 100%; }
+  @media (max-width: 600px) {
+    body.workspace-light main :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea),
+    body.public-v2 :is(.contact-form,.application-form,.auth-panel) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size: 16px; }
+    body.workspace-light main :is(.jobhead,.assign) { gap: 10px; }
+    body.workspace-light main :is(.jobhead,.assign) > * { min-width: 0; max-width: 100%; }
+    body.workspace-light main :is(.notice,.error) { overflow-wrap: anywhere; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.workspace-light *, body.public-v2 * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
