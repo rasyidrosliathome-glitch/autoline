@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 function portal_switch(array $u,string $active): string {
-    $labels=['customer'=>'Customer','mechanic'=>'Mechanic','inventory'=>'Inventory','admin'=>'Administrator','driver'=>'Tow truck driver'];
+    $labels=['customer'=>'Customer','mechanic'=>'Mechanic','inventory'=>'Inventory','admin'=>'Administrator'];
     $roles=array_intersect_key($labels,array_flip($u['roles']??[]));
     if(count($roles)<2 || !isset($roles[$active])) return '';
     $html='<details class="portal-switch" style="width:100%;box-sizing:border-box;border:1px solid #e9bb7755;border-radius:8px;padding:10px;color:#e9bb77;background:#192535"><summary style="cursor:pointer;font-size:14px;font-weight:600">Switch portal</summary><div style="margin-top:8px;display:grid;gap:4px">';

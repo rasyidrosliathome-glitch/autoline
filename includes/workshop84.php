@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__.'/phase5.php';
-const W84_ITEMS=['Engine oil','Brake pads','Battery','Tyres','Coolant','Air filter','Exterior lights','Final inspection'];
 function w84job($id,$u,$role,$lock=false){$sql='SELECT a.*,v.brand,v.model,v.plate_number,v.vehicle_photo FROM appointments a JOIN vehicles v USING(vehicle_id) JOIN customers c USING(customer_id) LEFT JOIN job_assignments j USING(appointment_id) LEFT JOIN employees m ON m.employee_id=j.mechanic_id WHERE a.appointment_id=?';$args=[$id];if($role==='mechanic'){$sql.=' AND m.user_id=?';$args[]=$u['user_id'];}elseif($role==='customer'){$sql.=' AND c.user_id=?';$args[]=$u['user_id'];}elseif($role!=='admin')return null;return p5rows($sql.($lock?' FOR UPDATE':''),$args)[0]??null;}
 function w84upload(){ $f=$_FILES['photo']??[];p5need(($f['error']??-1)===UPLOAD_ERR_OK&&is_uploaded_file($f['tmp_name'])&&$f['size']<=2097152,'Upload a JPG, PNG or WebP up to 2 MB.');$mime=(new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);$dim=getimagesize($f['tmp_name']);p5need(in_array($mime,['image/jpeg','image/png','image/webp'],true)&&$dim&&$dim[0]<=6000&&$dim[1]<=6000,'Invalid image or dimensions.');return [$mime,file_get_contents($f['tmp_name'])];}
 function w84text($key,$max){$v=trim(is_string($_POST[$key]??null)?$_POST[$key]:'');p5need(strlen($v)<=$max,'Text too long.');return $v;}

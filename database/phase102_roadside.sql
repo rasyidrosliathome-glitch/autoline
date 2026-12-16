@@ -1,3 +1,0 @@
-USE autoline_db;
-ALTER TABLE roadside_requests MODIFY status ENUM('pending','cancelled','assigned','en_route','arrived','assessing','completed','towing_required','unable_to_assist') NOT NULL DEFAULT 'pending';
-CREATE TABLE IF NOT EXISTS roadside_jobs (request_id INT UNSIGNED PRIMARY KEY, driver_id INT UNSIGNED NOT NULL, active_driver_id INT UNSIGNED NULL UNIQUE, assessment VARCHAR(1000) NOT NULL DEFAULT '', assigned_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(request_id) REFERENCES roadside_requests(request_id), FOREIGN KEY(driver_id) REFERENCES users(user_id), FOREIGN KEY(active_driver_id) REFERENCES users(user_id)) ENGINE=InnoDB;

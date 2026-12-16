@@ -9,3 +9,10 @@ function qp_create(int $a,string $desc):void{
  p5need($total>0&&$total<=9999999999,'Invalid quotation total.');p5run('INSERT INTO repair_requests(appointment_id,description,price) VALUES(?,?,?)',[$a,$desc,bdec($total)]);$id=(int)db()->lastInsertId();foreach($lines as [$name,$pid,$qty,$price])p5run('INSERT INTO quote_lines(request_id,description,part_id,quantity,unit_price) VALUES(?,?,?,?,?)',[$id,$name,$pid,$qty,bdec($price)]);
 }
 function qp_show(int $id):void{$lines=qp_lines($id);if(!$lines)return;echo '<div class="qp-lines">';foreach($lines as $l)echo '<p>'.h5($l['description']).' × '.(int)$l['quantity'].' <strong>'.bmoney($l['quantity']*$l['unit_price']).'</strong></p>';echo '</div>';}
+
+function qp_fixed_form():void {
+ echo '<input type="hidden" name="labour_mode" value="fixed"><label>Work description<input name="description" maxlength="132" required></label><label>Labour charge (RM)<input type="number" name="labour_rate" min="0" max="99999999.99" step="0.01" required></label>';
+ $parts=p5rows('SELECT p.*,COALESCE(b.selling_price,ROUND(p.unit_cost*1.25,2)) price FROM parts p LEFT JOIN billing_prices b ON b.part_id=p.part_id ORDER BY p.name');
+ for($i=0;$i<8;$i++){echo '<div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap"><label>Part '.($i+1).' (optional)<select name="quote_part[]"><option value="">No part</option>';foreach($parts as $p)echo '<option value="'.(int)$p['part_id'].'" '.($p['stock']<=0?'disabled':'').'>'.h5($p['name'].' / '.$p['sku'].' / '.bmoney($p['price']).' / stock '.$p['stock']).'</option>';echo '</select></label><label>Quantity<input name="quote_qty[]" type="number" min="1" max="10000" value="1" required></label></div>';}
+ echo '<p>Prices are captured when the estimate is sent. Additional work requires separate approval.</p>';
+}
