@@ -30,3 +30,30 @@
     body.workspace-light *, body.public-v2 * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   }
 }
+
+/* V8.2.1: administrator workspace visual foundation */
+@media screen {
+  body.admin-v2.workspace-light main .av-heading {
+    background: linear-gradient(110deg,#ffffff 45%,#f8f4eb);
+    border: 1px solid #dce2e7;
+    border-left: 4px solid #c99b55;
+    border-radius: 14px;
+    padding: clamp(18px,2.4vw,30px);
+    margin-bottom: 24px;
+  }
+  body.admin-v2.workspace-light main .av-heading h1 { margin-block: 8px 12px; color:#182a3c; }
+  body.admin-v2.workspace-light main .av-heading p { margin-bottom:0; color:#526477; }
+  body.admin-v2.workspace-light main .av-heading .eyebrow { color:#79551f; letter-spacing:.12em; font-size:11px; font-weight:700; }
+  body.admin-v2.workspace-light main :is(.av-top,.sig-top) { margin-bottom:20px; }
+  body.admin-v2.workspace-light main :is(.stats article,.aov3-metrics article) {
+    background:#fff; border:1px solid #d9dfe4; box-shadow:0 4px 14px #182a3c09;
+  }
+  body.admin-v2.workspace-light main :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),select,textarea):focus {
+    border-color:#a77b38!important; box-shadow:0 0 0 3px #e9bb7726;
+  }
+  body.admin-v2.workspace-light main tbody tr:hover { background:#f5f7fa; }
+  body.admin-v2.workspace-light.signature-navigation .sig-sidebar .sig-link { min-height:40px; }
+  @media(max-width:600px) {
+    body.admin-v2.workspace-light main .av-heading { padding:16px; margin-bottom:16px; }
+  }
+}
