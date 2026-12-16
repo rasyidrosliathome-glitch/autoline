@@ -14,3 +14,12 @@ Thumbs.db
 # Logs and temporary files
 *.log
 tmp/
+
+# Database exports and private archives
+*.sql
+*.sql.gz
+*.zip
+*.bak
+*.backup
+.env.*
+!.env.example
