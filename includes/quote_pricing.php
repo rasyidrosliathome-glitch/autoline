@@ -11,40 +11,36 @@ function qp_create(int $a,string $desc):void{
 function qp_show(int $id):void{$lines=qp_lines($id);if(!$lines)return;echo '<div class="qp-lines">';foreach($lines as $l)echo '<p>'.h5($l['description']).' × '.(int)$l['quantity'].' <strong>'.bmoney($l['quantity']*$l['unit_price']).'</strong></p>';echo '</div>';}
 
 function qp_fixed_form():void {
- $parts=p5rows('SELECT p.*,COALESCE(b.selling_price,ROUND(p.unit_cost*1.25,2)) price FROM parts p LEFT JOIN billing_prices b ON b.part_id=p.part_id ORDER BY p.name');
+ $parts=p5rows('SELECT p.part_id,p.name,p.sku,p.stock,c.name category,ph.part_id photo_id,COALESCE(b.selling_price,ROUND(p.unit_cost*1.25,2)) price FROM parts p JOIN part_categories c USING(category_id) LEFT JOIN billing_prices b USING(part_id) LEFT JOIN part_photos ph USING(part_id) ORDER BY p.name');
  ?>
- <div class="qp-touch">
+ <div class="qp-catalogue">
  <input type="hidden" name="labour_mode" value="fixed">
- <label>Work description<input name="description" maxlength="132" placeholder="Describe the required repair" required></label>
- <label>Labour charge (RM)<input type="number" name="labour_rate" min="0" max="99999999.99" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
- <h3>Spare parts</h3><p>Optional. Add only the parts required for this repair.</p>
- <?php for($i=0;$i<8;$i++):?>
- <div class="qp-row">
- <label>Search parts<input type="search" class="qp-search" placeholder="Part name or SKU"></label>
- <label>Part<select name="quote_part[]"><option value="">No part</option><?php foreach($parts as $p):?><option value="<?=(int)$p['part_id']?>" data-price="<?=h5((string)$p['price'])?>" data-stock="<?=(int)$p['stock']?>" <?=$p['stock']<=0?'disabled':''?>><?=h5($p['name'].' / '.$p['sku'].' / '.bmoney($p['price']).' / stock '.$p['stock'])?></option><?php endforeach;?></select></label>
- <div class="qp-quantity"><label>Quantity<input name="quote_qty[]" type="number" min="1" max="10000" value="1" required inputmode="numeric"></label><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><button type="button" data-delta="1" aria-label="Increase quantity">+</button><button type="button" class="qp-remove">Remove</button></div>
- <p class="qp-line-total" aria-live="polite"></p></div>
- <?php endfor;?>
- <button type="button" class="qp-add" hidden>+ Add spare part</button>
- <div class="qp-total" aria-live="polite"><span>Estimated total</span><strong>RM 0.00</strong><small>Final price is validated when submitted.</small></div>
- <p class="qp-warning" role="status"></p>
- <p>Prices are captured when the estimate is sent. Additional work requires separate approval.</p>
- </div>
- <style>
- .qp-touch{display:grid;gap:12px;min-width:0}.qp-touch label{display:grid;gap:6px;min-width:0}.qp-touch input,.qp-touch select{width:100%;box-sizing:border-box;min-width:0}.qp-touch .qp-row{display:grid;gap:12px;background:#f4f6f9;border:1px solid #dce3ea;border-radius:12px;padding:16px}.qp-touch [hidden]{display:none!important}.qp-touch .qp-quantity{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.qp-touch .qp-quantity label{flex:1;min-width:90px}.qp-touch button{min-height:48px}.qp-touch .qp-total{display:grid;gap:6px;background:#182a3c;color:#fff;padding:20px;border-radius:12px}.qp-touch .qp-total strong{font-size:30px;color:#e9bb77}.qp-touch .qp-warning{color:#9b351d}.qp-touch .qp-line-total{margin:0;font-weight:700}
- </style>
+ <label>Work description<input name="description" maxlength="132" required placeholder="Describe the required repair"></label>
+ <label>Labour charge (RM)<input name="labour_rate" type="number" min="0" max="99999999.99" step="0.01" inputmode="decimal" required></label>
+ <h3>Spare parts</h3>
+ <label>Find a material<input type="search" class="qc-search" placeholder="Search part name or SKU" autocomplete="off"></label>
+ <div class="qc-results" hidden></div><p class="qc-message" role="status"></p>
+ <div class="qc-detail" hidden></div>
+ <h3>Selected materials</h3><div class="qc-selected"></div>
+ <div class="qc-total">Estimated total <strong>RM 0.00</strong><small>Prices and stock are checked again when submitted.</small></div>
+ <noscript><p>Enable JavaScript to select spare parts.</p></noscript>
+ <script type="application/json"><?=json_encode($parts,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_INVALID_UTF8_SUBSTITUTE)?></script>
  <script>
- (()=>{const root=document.currentScript.previousElementSibling.previousElementSibling;if(!root?.classList.contains('qp-touch'))return;
- const rows=[...root.querySelectorAll('.qp-row')],add=root.querySelector('.qp-add'),form=root.closest('form'),money=n=>'RM '+(n/100).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
- const cents=v=>Math.round(Number(v||0)*100);
- function refresh(){let total=cents(root.querySelector('[name=labour_rate]').value),seen=new Set(),issues=[];
- rows.forEach(row=>{const sel=row.querySelector('select'),qty=row.querySelector('[name="quote_qty[]"]'),opt=sel.selectedOptions[0],n=Number(qty.value),stock=Number(opt?.dataset.stock||0),price=cents(opt?.dataset.price);let line=0;sel.setCustomValidity('');qty.setCustomValidity('');
- if(sel.value){if(seen.has(sel.value)){sel.setCustomValidity('Select each part only once.');issues.push('Duplicate part selected.');}seen.add(sel.value);if(n>stock){qty.setCustomValidity('Quantity exceeds available stock.');issues.push('Quantity exceeds available stock.');}line=price*n;total+=line;}
- row.querySelector('.qp-line-total').textContent=sel.value?'Subtotal: '+money(line):'';});
- root.querySelector('.qp-total strong').textContent=money(total);root.querySelector('.qp-warning').textContent=[...new Set(issues)].join(' ');add.hidden=rows.every(r=>!r.hidden);}
- rows.forEach(row=>{row.hidden=true;const sel=row.querySelector('select'),qty=row.querySelector('[name="quote_qty[]"]'),search=row.querySelector('.qp-search');search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();[...sel.options].forEach(o=>o.hidden=!!o.value&&!o.selected&&!o.textContent.toLowerCase().includes(q));});row.querySelectorAll('[data-delta]').forEach(b=>b.addEventListener('click',()=>{qty.value=Math.max(1,Math.min(10000,Number(qty.value||1)+Number(b.dataset.delta)));refresh();}));row.querySelector('.qp-remove').addEventListener('click',()=>{sel.value='';qty.value=1;search.value='';[...sel.options].forEach(o=>o.hidden=false);row.hidden=true;refresh();});});
- add.addEventListener('click',()=>{const row=rows.find(r=>r.hidden);if(row){row.hidden=false;row.querySelector('.qp-search').focus();}refresh();});root.addEventListener('input',refresh);root.addEventListener('change',refresh);refresh();
+ (()=>{const root=document.currentScript.parentElement,parts=JSON.parse(document.currentScript.previousElementSibling.textContent),q=root.querySelector('.qc-search'),results=root.querySelector('.qc-results'),detail=root.querySelector('.qc-detail'),selected=root.querySelector('.qc-selected'),msg=root.querySelector('.qc-message'),chosen=new Map();
+ const money=n=>'RM '+(n/100).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}), cents=v=>Math.round(Number(v||0)*100);
+ function el(tag,t,cls){const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e;}
+ function button(t,fn,cls){const b=el('button',t,cls);b.type='button';b.addEventListener('click',fn);return b;}
+ function photo(p){if(!p.photo_id)return el('div','No photo','qc-photo');const img=el('img',undefined,'qc-photo');img.src='/autoline/workshop.php?role=mechanic&image=part&pid='+encodeURIComponent(p.part_id);img.alt=p.name;img.loading='lazy';return img;}
+ function search(){const term=q.value.trim().toLowerCase();results.replaceChildren();results.hidden=!term;msg.textContent='';if(!term)return;const matches=parts.filter(p=>(p.name+' '+p.sku+' '+p.category).toLowerCase().includes(term));msg.textContent=matches.length?matches.length+' matching materials'+(matches.length>20?' (showing first 20)':''):'No matching materials';matches.slice(0,20).forEach(p=>{const b=button('',()=>show(p),'qc-result');const info=el('span');info.append(el('strong',p.name),el('small',p.sku+' · '+p.category),el('small',money(cents(p.price))+' · '+(Number(p.stock)>0?p.stock+' in stock':'Out of stock')));b.append(photo(p),info,el('span','›'));results.append(b);});}
+ function show(p){results.hidden=true;detail.hidden=false;detail.replaceChildren();const top=el('div',undefined,'qc-product');const info=el('div');info.append(el('h3',p.name),el('p',p.sku+' · '+p.category),el('strong',money(cents(p.price))+' / unit'),el('p',p.stock+' units available'));top.append(photo(p),info);detail.append(top);const limit=Math.min(10000,Number(p.stock)),qty=el('input');qty.type='number';qty.min=1;qty.max=limit;qty.value=chosen.get(String(p.part_id))?.qty||1;qty.setAttribute('aria-label','Quantity');qty.inputMode='numeric';const controls=el('div',undefined,'qc-controls');controls.append(button('−',()=>{qty.value=Math.max(1,Number(qty.value||1)-1);}),qty,button('+',()=>{qty.value=Math.min(limit,Number(qty.value||1)+1);}));const add=button(chosen.has(String(p.part_id))?'Update quantity':'Add to estimate',()=>{const n=Number(qty.value),id=String(p.part_id);if(!Number.isInteger(n)||n<1||n>limit){msg.textContent='Enter a valid quantity within available stock.';return;}if(!chosen.has(id)&&chosen.size>=8){msg.textContent='Maximum eight distinct materials.';return;}chosen.set(id,{p,qty:n});detail.hidden=true;q.value='';results.hidden=true;msg.textContent=p.name+' added to estimate.';render();},'qc-primary');add.disabled=limit<1;detail.append(controls,add,button('Close details',()=>{detail.hidden=true;search();}));}
+ function total(){let n=cents(root.querySelector('[name=labour_rate]').value);chosen.forEach(x=>n+=cents(x.p.price)*x.qty);root.querySelector('.qc-total strong').textContent=money(n);}
+ function render(){selected.replaceChildren();if(!chosen.size)selected.append(el('p','No materials added yet.'));chosen.forEach(({p,qty},id)=>{const row=el('div',undefined,'qc-line'),info=el('div');info.append(el('strong',p.name),el('small',p.sku+' · '+qty+' × '+money(cents(p.price))),el('strong',money(cents(p.price)*qty)));row.append(photo(p),info,button('Edit',()=>show(p)),button('Remove',()=>{chosen.delete(id);render();}));for(const [name,value] of [['quote_part[]',id],['quote_qty[]',qty]]){const h=el('input');h.type='hidden';h.name=name;h.value=value;row.append(h);}selected.append(row);});total();}
+ q.addEventListener('input',()=>{detail.hidden=true;search();});q.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});root.querySelector('[name=labour_rate]').addEventListener('input',total);render();
  })();
  </script>
+ </div>
+ <style>
+ .qp-catalogue{display:grid;gap:12px;min-width:0}.qp-catalogue [hidden]{display:none!important}.qp-catalogue label{display:grid;gap:8px}.qp-catalogue input{width:100%;box-sizing:border-box}.qp-catalogue button{min-height:48px}.qp-catalogue .qc-results{display:grid;gap:8px;max-height:360px;overflow:auto;padding:4px}.qp-catalogue .qc-result,.qp-catalogue .qc-line{display:flex;align-items:center;gap:12px;background:#fff!important;color:#182a3c!important;border:1px solid #dce3ea;border-radius:12px;padding:12px;text-align:left;white-space:normal}.qp-catalogue .qc-result{width:100%}.qp-catalogue .qc-result>span:nth-child(2),.qp-catalogue .qc-line>div{flex:1;min-width:0}.qp-catalogue small{display:block;color:#536477}.qp-catalogue .qc-photo{width:76px;height:76px;object-fit:contain;background:#edf1f5;border-radius:8px;flex-shrink:0;display:grid;place-items:center;font-size:12px}.qp-catalogue .qc-detail{display:grid;gap:12px;padding:18px;background:#f4f6f9;border:1px solid #dce3ea;border-radius:14px}.qp-catalogue .qc-product{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.qp-catalogue .qc-product .qc-photo{width:160px;height:140px}.qp-catalogue .qc-controls{display:flex;gap:10px;align-items:center}.qp-catalogue .qc-controls input{max-width:100px;text-align:center}.qp-catalogue .qc-primary,.qp-catalogue .qc-total{background:#182a3c!important;color:white!important}.qp-catalogue .qc-total{display:grid;gap:6px;padding:20px;border-radius:12px}.qp-catalogue .qc-total strong{font-size:30px;color:#e9bb77}.qp-catalogue .qc-total small{color:#e0e7ef}.qp-catalogue .qc-selected{display:grid;gap:8px}.qp-catalogue .qc-line{flex-wrap:wrap}.qp-catalogue .qc-message{margin:0;color:#536477}
+ </style>
  <?php
 }
