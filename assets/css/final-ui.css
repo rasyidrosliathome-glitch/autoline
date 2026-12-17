@@ -104,3 +104,26 @@
     body.admin-v2.workspace-light.signature-navigation main .sig-top {padding:8px!important;min-height:52px!important;}
   }
 }
+
+/* V8.4.2: shared operational controls, without changing sidebar or photo layouts. */
+@media screen {
+ body.workspace-light main :is(.status,.pill[data-status]) {display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:650;line-height:1.4;max-width:100%;white-space:normal}
+ body.workspace-light main :is(.status.pending,.pill[data-status="pending"],.pill[data-status="unpaid"]) {background:#fff3db!important;color:#80591d!important}
+ body.workspace-light main :is(.status.completed,.status.approved,.status.verified,.pill[data-status="completed"],.pill[data-status="approved"],.pill[data-status="verified"]) {background:#e5f5ec!important;color:#17623b!important}
+ body.workspace-light main :is(.status.confirmed,.status.in_progress,.pill[data-status="confirmed"],.pill[data-status="in_progress"]) {background:#e6eefc!important;color:#315a9a!important}
+ body.workspace-light main :is(.status.cancelled,.status.rejected,.pill[data-status="cancelled"],.pill[data-status="rejected"]) {background:#fee9e7!important;color:#9a3434!important}
+ body.workspace-light main :is(.notice,.success,.error) {border-radius:10px;line-height:1.5;overflow-wrap:anywhere}
+ body.workspace-light main :is(.pagination,.pager) :is(a,button) {min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;box-sizing:border-box}
+ body.workspace-light main :is(.pagination,.pager) [aria-current="page"] {background:#182a3c!important;color:#fff!important}
+ body.workspace-light main :is(input[type="search"],select) {min-width:0}
+ body.workspace-light main :is(.spu-card,.wt-panel,.cv3-track) {scroll-margin-top:24px}
+ body.workspace-light main :is([id^="booking-"],[id^="quote-"],#repair-quotes,#collection) {scroll-margin-top:24px}
+ body.workspace-light main :is([id^="booking-"],[id^="quote-"]):target {outline:2px solid #a47732;outline-offset:3px}
+ body.mechanic-touch main :is(.spu-controls button,.spu-card button[name="action"],.smart-task-button) {min-height:52px;min-width:52px;touch-action:manipulation}
+ body.mechanic-touch main .spu-controls input[type="number"] {min-height:52px;font-size:18px}
+ body.workspace-light main .cv3-stages>div {min-width:0;overflow-wrap:anywhere}
+ @media(max-width:600px) {
+  body.workspace-light main :is(.workspace-topbar,.jobhead,.ab-head) {flex-wrap:wrap;gap:10px}
+  body.workspace-light main :is(.pagination,.pager) :is(a,button) {min-height:44px;min-width:44px}
+ }
+}
