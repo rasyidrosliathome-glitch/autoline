@@ -11,8 +11,40 @@ function qp_create(int $a,string $desc):void{
 function qp_show(int $id):void{$lines=qp_lines($id);if(!$lines)return;echo '<div class="qp-lines">';foreach($lines as $l)echo '<p>'.h5($l['description']).' × '.(int)$l['quantity'].' <strong>'.bmoney($l['quantity']*$l['unit_price']).'</strong></p>';echo '</div>';}
 
 function qp_fixed_form():void {
- echo '<input type="hidden" name="labour_mode" value="fixed"><label>Work description<input name="description" maxlength="132" required></label><label>Labour charge (RM)<input type="number" name="labour_rate" min="0" max="99999999.99" step="0.01" required></label>';
  $parts=p5rows('SELECT p.*,COALESCE(b.selling_price,ROUND(p.unit_cost*1.25,2)) price FROM parts p LEFT JOIN billing_prices b ON b.part_id=p.part_id ORDER BY p.name');
- for($i=0;$i<8;$i++){echo '<div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap"><label>Part '.($i+1).' (optional)<select name="quote_part[]"><option value="">No part</option>';foreach($parts as $p)echo '<option value="'.(int)$p['part_id'].'" '.($p['stock']<=0?'disabled':'').'>'.h5($p['name'].' / '.$p['sku'].' / '.bmoney($p['price']).' / stock '.$p['stock']).'</option>';echo '</select></label><label>Quantity<input name="quote_qty[]" type="number" min="1" max="10000" value="1" required></label></div>';}
- echo '<p>Prices are captured when the estimate is sent. Additional work requires separate approval.</p>';
+ ?>
+ <div class="qp-touch">
+ <input type="hidden" name="labour_mode" value="fixed">
+ <label>Work description<input name="description" maxlength="132" placeholder="Describe the required repair" required></label>
+ <label>Labour charge (RM)<input type="number" name="labour_rate" min="0" max="99999999.99" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
+ <h3>Spare parts</h3><p>Optional. Add only the parts required for this repair.</p>
+ <?php for($i=0;$i<8;$i++):?>
+ <div class="qp-row">
+ <label>Search parts<input type="search" class="qp-search" placeholder="Part name or SKU"></label>
+ <label>Part<select name="quote_part[]"><option value="">No part</option><?php foreach($parts as $p):?><option value="<?=(int)$p['part_id']?>" data-price="<?=h5((string)$p['price'])?>" data-stock="<?=(int)$p['stock']?>" <?=$p['stock']<=0?'disabled':''?>><?=h5($p['name'].' / '.$p['sku'].' / '.bmoney($p['price']).' / stock '.$p['stock'])?></option><?php endforeach;?></select></label>
+ <div class="qp-quantity"><label>Quantity<input name="quote_qty[]" type="number" min="1" max="10000" value="1" required inputmode="numeric"></label><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><button type="button" data-delta="1" aria-label="Increase quantity">+</button><button type="button" class="qp-remove">Remove</button></div>
+ <p class="qp-line-total" aria-live="polite"></p></div>
+ <?php endfor;?>
+ <button type="button" class="qp-add" hidden>+ Add spare part</button>
+ <div class="qp-total" aria-live="polite"><span>Estimated total</span><strong>RM 0.00</strong><small>Final price is validated when submitted.</small></div>
+ <p class="qp-warning" role="status"></p>
+ <p>Prices are captured when the estimate is sent. Additional work requires separate approval.</p>
+ </div>
+ <style>
+ .qp-touch{display:grid;gap:12px;min-width:0}.qp-touch label{display:grid;gap:6px;min-width:0}.qp-touch input,.qp-touch select{width:100%;box-sizing:border-box;min-width:0}.qp-touch .qp-row{display:grid;gap:12px;background:#f4f6f9;border:1px solid #dce3ea;border-radius:12px;padding:16px}.qp-touch [hidden]{display:none!important}.qp-touch .qp-quantity{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.qp-touch .qp-quantity label{flex:1;min-width:90px}.qp-touch button{min-height:48px}.qp-touch .qp-total{display:grid;gap:6px;background:#182a3c;color:#fff;padding:20px;border-radius:12px}.qp-touch .qp-total strong{font-size:30px;color:#e9bb77}.qp-touch .qp-warning{color:#9b351d}.qp-touch .qp-line-total{margin:0;font-weight:700}
+ </style>
+ <script>
+ (()=>{const root=document.currentScript.previousElementSibling.previousElementSibling;if(!root?.classList.contains('qp-touch'))return;
+ const rows=[...root.querySelectorAll('.qp-row')],add=root.querySelector('.qp-add'),form=root.closest('form'),money=n=>'RM '+(n/100).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const cents=v=>Math.round(Number(v||0)*100);
+ function refresh(){let total=cents(root.querySelector('[name=labour_rate]').value),seen=new Set(),issues=[];
+ rows.forEach(row=>{const sel=row.querySelector('select'),qty=row.querySelector('[name="quote_qty[]"]'),opt=sel.selectedOptions[0],n=Number(qty.value),stock=Number(opt?.dataset.stock||0),price=cents(opt?.dataset.price);let line=0;sel.setCustomValidity('');qty.setCustomValidity('');
+ if(sel.value){if(seen.has(sel.value)){sel.setCustomValidity('Select each part only once.');issues.push('Duplicate part selected.');}seen.add(sel.value);if(n>stock){qty.setCustomValidity('Quantity exceeds available stock.');issues.push('Quantity exceeds available stock.');}line=price*n;total+=line;}
+ row.querySelector('.qp-line-total').textContent=sel.value?'Subtotal: '+money(line):'';});
+ root.querySelector('.qp-total strong').textContent=money(total);root.querySelector('.qp-warning').textContent=[...new Set(issues)].join(' ');add.hidden=rows.every(r=>!r.hidden);}
+ rows.forEach(row=>{row.hidden=true;const sel=row.querySelector('select'),qty=row.querySelector('[name="quote_qty[]"]'),search=row.querySelector('.qp-search');search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();[...sel.options].forEach(o=>o.hidden=!!o.value&&!o.selected&&!o.textContent.toLowerCase().includes(q));});row.querySelectorAll('[data-delta]').forEach(b=>b.addEventListener('click',()=>{qty.value=Math.max(1,Math.min(10000,Number(qty.value||1)+Number(b.dataset.delta)));refresh();}));row.querySelector('.qp-remove').addEventListener('click',()=>{sel.value='';qty.value=1;search.value='';[...sel.options].forEach(o=>o.hidden=false);row.hidden=true;refresh();});});
+ add.addEventListener('click',()=>{const row=rows.find(r=>r.hidden);if(row){row.hidden=false;row.querySelector('.qp-search').focus();}refresh();});root.addEventListener('input',refresh);root.addEventListener('change',refresh);refresh();
+ })();
+ </script>
+ <?php
 }
