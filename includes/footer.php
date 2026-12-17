@@ -25,7 +25,7 @@
     </div>
     <div class="footer-bottom">
         <span>© <?= date('Y') ?> Autoline. Capstone project.</span>
-        <span>Business · Kajang, Shah Alam &amp; Bangi · info@autoline.com.my</span>
+        <span>Business Autoline Service Center Shah Alam · info@autoline.com.my</span>
     </div>
 </footer>
 <script src="/autoline/assets/js/main.js"></script>
