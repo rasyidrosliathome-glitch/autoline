@@ -2,6 +2,10 @@
 
 Autoline is a PHP and MySQL workshop management system capstone project.
 
+## Private capstone demo on Vercel
+
+[Full-system setup and verification](deploy/vercel/README.md) uses a separate hosted database, a custom PHP 8.4 adapter and synthetic records only. Do not upload your local SQL export or credentials. Laragon is unchanged.
+
 ## Local development
 1. Install and start Laragon with Apache and MySQL.
 2. Place this project in `C:\laragon\www\autoline`.
