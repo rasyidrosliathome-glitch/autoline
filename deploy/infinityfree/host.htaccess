@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(config|includes|uploads|scripts|database|deploy|tests)(/|$) - [F,L,NC]
+RewriteRule \.(sql|sqlite3?|bak|backup|log|ini|env|zip|7z|tar|gz|old|orig|swp|dist|md|yml|yaml|txt|json|py|sh)(/|$) - [F,L,NC]
+RewriteRule (?:~|^error_log)$ - [F,L,NC]
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+RewriteCond %{HTTPS} !^on$ [NC]
+RewriteRule ^ - [F,L]
+RewriteCond %{HTTPS} !^on$ [NC]
+RewriteRule ^ https://autoline.rf.gd%{REQUEST_URI} [R=302,L]
+RewriteRule ^$ index.php [L]
