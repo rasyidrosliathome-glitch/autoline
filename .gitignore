@@ -23,3 +23,11 @@ tmp/
 *.backup
 .env.*
 !.env.example
+
+# Vercel build products and dependencies
+.vercel/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+!deploy/vercel/schema.sql
