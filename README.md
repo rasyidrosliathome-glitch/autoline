@@ -20,3 +20,7 @@ Autoline is a PHP and MySQL workshop management system capstone project.
 - Use password hashing (`password_hash`) and verification (`password_verify`).
 - Use PDO prepared statements for database queries.
 - Validate uploaded files and store uploads safely.
+
+## InfinityFree demonstration
+See [the hosted build and rollout checklist](deploy/infinityfree/README.md).
+Use the generated web root only. Never upload this checkout or a local database dump.

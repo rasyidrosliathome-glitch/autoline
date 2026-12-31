@@ -23,3 +23,8 @@ tmp/
 *.backup
 .env.*
 !.env.example
+
+# Local deployment output and server-only settings
+/dist/
+hosting.php
+/deploy/infinityfree/__pycache__/
